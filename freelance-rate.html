@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelance Hourly Rate Calculator (2026)</title>
+  <meta name="description" content="Calculate the minimum freelance hourly rate from your income goal, expenses, tax rate, and vacation weeks.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-weight: 600; background: white; }
+    .res-box { background: #f1f5f9; border-radius: 10px; padding: 20px; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #cbd5e1; }
+    .row:last-child { border-bottom: none; }
+    .val { font-size: 1.25rem; font-weight: 700; }
+    .green { color: var(--green); font-size: 1.5rem; }
+    .seo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 30px; }
+    .seo h2 { font-size: 1.3rem; margin: 16px 0 8px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-bottom: 12px; color: var(--text); }
+    .seo ul { margin: 0 0 12px 20px; color: var(--text); }
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq details:first-of-type { border-top: none; padding-top: 0; }
+    .faq summary { font-weight: 700; cursor: pointer; color: var(--text); }
+    .faq p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .side-links { font-size: 0.9rem; margin-top: 10px; }
+    .side-links a { color: var(--primary); text-decoration: none; display: block; margin-bottom: 8px; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main>
+      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="card">
+        <h1>Freelance Hourly Rate Calculator</h1>
+        <p class="sub">Find the minimum hourly rate that covers income, expenses, taxes, and time off.</p>
+        <div class="group">
+          <label for="income">Desired Annual Income ($)</label>
+          <input type="number" id="income" value="80000" min="0" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="expenses">Annual Business Expenses ($)</label>
+          <input type="number" id="expenses" value="12000" min="0" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="tax">Tax / Self-Employment Rate (%)</label>
+          <input type="number" id="tax" value="30" min="0" max="90" step="0.1" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="hours">Billable Hours per Week</label>
+          <input type="number" id="hours" value="25" min="1" step="0.5" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="vacation">Vacation Weeks per Year</label>
+          <input type="number" id="vacation" value="4" min="0" max="51" oninput="calc()">
+        </div>
+        <div class="res-box">
+          <div class="row"><span>Working Weeks:</span><span class="val" id="weeks">48</span></div>
+          <div class="row"><span>Billable Hours / Year:</span><span class="val" id="billable">1,200</span></div>
+          <div class="row"><span>Gross Revenue Needed:</span><span class="val" id="gross">$131,428.57</span></div>
+          <div class="row"><span>Minimum Hourly Rate:</span><span class="val green" id="rate">$109.52</span></div>
+        </div>
+      </div>
+      <div class="seo">
+        <h2>How to Set a Freelance Hourly Rate That Actually Pays You</h2>
+        <p>Many freelancers copy a competitor’s rate or pick a round number that “sounds fair.” That approach often leaves no room for software, health coverage, unpaid admin time, or the taxes you will owe as a self-employed worker. A better method starts with the take-home income you need, then builds upward until the hourly figure covers every cost of running the business.</p>
+        <p>Begin with a realistic annual income goal—what you want left after business expenses, not before them. Add the yearly cost of tools, contractors, insurance, marketing, and equipment. Then inflate the total for taxes. A simple tax percentage (often 25–35% in many places once self-employment tax and income tax are combined) is enough for planning, even if your final return is more precise. The calculator on this page turns those inputs into a gross revenue target.</p>
+        <p>The last piece is capacity. You do not bill every hour of every week. Client work rarely fills a 40-hour calendar once proposals, bookkeeping, and learning are counted. Vacation, sick days, and holidays shrink the year further. Divide your revenue need by true billable hours and you get a floor rate—the lowest price that still funds the life and business you planned.</p>
+        <p>Use that floor as a negotiation baseline, then add a margin for profit, risk, and specialized expertise. Senior consultants, niche engineers, and rush delivery can and should sit well above the minimum. Recalculate whenever your expenses, tax situation, or available hours change so your pricing stays intentional instead of hopeful.</p>
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>Why is my suggested rate higher than what I currently charge?</summary>
+            <p>Most underpricing comes from forgetting taxes, non-billable work, or vacation. The tool prices the business as a whole, not only the hours spent typing for a client.</p>
+          </details>
+          <details>
+            <summary>Should I quote this hourly rate on every project?</summary>
+            <p>Use it as a floor. Fixed-price proposals should still cover the same effective hourly outcome after estimated hours and revisions.</p>
+          </details>
+          <details>
+            <summary>What tax percentage should I enter?</summary>
+            <p>Start with a blended estimate of income tax plus self-employment tax for your location. Adjust after you talk with a tax professional or review last year’s return.</p>
+          </details>
+          <details>
+            <summary>How many billable hours per week is realistic?</summary>
+            <p>Many full-time freelancers bill 20–30 hours. The rest goes to sales, admin, and delivery overhead that clients do not pay for directly.</p>
+          </details>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="card">
+        <h3>Related Calculators</h3>
+        <div class="side-links">
+          <a href="self-employment-tax.html">Self-Employment Tax Set-Aside</a>
+          <a href="upwork-fee.html">Upwork &amp; Fiverr Fee Calculator</a>
+          <a href="salary-hourly.html">Salary to Hourly Converter</a>
+          <a href="paypal-calc.html">PayPal &amp; Stripe Fee Calculator</a>
+          <a href="profit-margin.html">Profit Margin &amp; Markup Calculator</a>
+          <a href="index.html?cat=freelance">All Freelance tools</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    function money(n) {
+      return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function calc() {
+      const income = Math.max(0, parseFloat(document.getElementById('income').value) || 0);
+      const expenses = Math.max(0, parseFloat(document.getElementById('expenses').value) || 0);
+      const tax = Math.min(90, Math.max(0, parseFloat(document.getElementById('tax').value) || 0)) / 100;
+      const hours = Math.max(0, parseFloat(document.getElementById('hours').value) || 0);
+      const vacation = Math.min(51, Math.max(0, parseFloat(document.getElementById('vacation').value) || 0));
+      const weeks = Math.max(0, 52 - vacation);
+      const billable = weeks * hours;
+      const netNeed = income + expenses;
+      const gross = tax >= 1 ? 0 : netNeed / (1 - tax);
+      const rate = billable > 0 ? gross / billable : 0;
+      document.getElementById('weeks').innerText = String(weeks);
+      document.getElementById('billable').innerText = billable.toLocaleString(undefined, { maximumFractionDigits: 1 });
+      document.getElementById('gross').innerText = money(gross);
+      document.getElementById('rate').innerText = money(rate);
+    }
+    calc();
+  </script>
+</body>
+</html>

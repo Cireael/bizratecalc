@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuel &amp; Commute Cost Calculator (2026)</title>
+  <meta name="description" content="Calculate trip, monthly, and yearly gasoline cost from miles, miles per gallon, and the price per gallon.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-weight: 600; background: white; }
+    .res-box { background: #f1f5f9; border-radius: 10px; padding: 20px; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #cbd5e1; }
+    .row:last-child { border-bottom: none; }
+    .val { font-size: 1.25rem; font-weight: 700; text-align: right; }
+    .green { color: var(--green); font-size: 1.5rem; }
+    .seo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 30px; }
+    .seo h2 { font-size: 1.3rem; margin: 16px 0 8px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-bottom: 12px; }
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq details:first-of-type { border-top: none; padding-top: 0; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .side-links { font-size: 0.9rem; margin-top: 10px; }
+    .side-links a { color: var(--primary); text-decoration: none; display: block; margin-bottom: 8px; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main>
+      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="card">
+        <h1>Fuel &amp; Commute Cost Calculator</h1>
+        <p class="sub">Trip, monthly, and yearly gasoline cost from miles, MPG, and the price per gallon.</p>
+        <div class="group">
+          <label for="miles">One-Way Distance (miles)</label>
+          <input type="number" id="miles" value="18" min="0" step="0.1" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="trip">Trip</label>
+          <select id="trip" onchange="calc()">
+            <option value="2" selected>Round trip</option>
+            <option value="1">One way</option>
+          </select>
+        </div>
+        <div class="group">
+          <label for="days">Driving Days per Month</label>
+          <input type="number" id="days" value="21" min="0" step="1" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="mpg">Fuel Economy (MPG)</label>
+          <input type="number" id="mpg" value="29" min="0" step="0.1" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="gallon">Gas Price ($ per gallon)</label>
+          <input type="number" id="gallon" value="3.45" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="res-box">
+          <div class="row"><span>Miles per Trip:</span><span class="val" id="tripMiles">36</span></div>
+          <div class="row"><span>Gallons per Trip:</span><span class="val" id="gal">1.24</span></div>
+          <div class="row"><span>Cost per Trip:</span><span class="val" id="tripCost">$4.28</span></div>
+          <div class="row"><span>Gallons per Month:</span><span class="val" id="monthGal">26.07</span></div>
+          <div class="row"><span>Monthly Fuel Cost:</span><span class="val green" id="month">$89.88</span></div>
+          <div class="row"><span>Yearly Fuel Cost:</span><span class="val" id="year">$1,078.56</span></div>
+          <div class="row"><span>Cost per Mile:</span><span class="val" id="perMile">$0.119</span></div>
+        </div>
+      </div>
+      <div class="seo">
+        <h2>How Commute Fuel Cost Is Calculated</h2>
+        <p>Fuel cost is miles driven, divided by miles per gallon, times the price of a gallon. This page runs that math for one trip and then for a month of the same trip. Enter the one-way distance, choose a one-way drive or a round trip, and set how many days you drive in a typical month. Miles per gallon and the pump price turn that distance into gallons and dollars.</p>
+        <p>Trip miles equal the one-way distance, doubled for a round trip. Gallons are trip miles divided by MPG. Trip cost is gallons times the price per gallon, rounded to the nearest cent. Monthly cost multiplies that trip cost by the number of driving days. Yearly cost is the monthly figure times 12, a run-rate that does not predict the next change at the pump. Cost per mile is the gallon price divided by MPG, so distance does not change it. If MPG is zero, gallons and costs stay at zero.</p>
+        <p>The sample commute is 18 miles one way, counted as a round trip, on 21 days a month, at 29 MPG, with gas at $3.45 a gallon. The day covers 36 miles and about 1.24 gallons and costs $4.28. Twenty-one of those days cost $89.88. Twelve months at that pace cost $1,078.56. Each mile costs about $0.119. A few extra one-way miles, or a drop of several MPG, moves the monthly total more than adding a single driving day. Use the economy you actually see, not only the window sticker. City and highway figures differ.</p>
+        <p>Only gasoline is priced. Insurance, parking, tolls, maintenance, and wear on a car you own are separate, as is a lease mileage penalty. Run the numbers again when the station price changes. Drop the monthly result into the <a href="car-affordability.html">car affordability calculator</a> if you want fuel inside a purchase budget.</p>
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>Do I enter one-way miles or the full round trip?</summary>
+            <p>Enter the one-way distance, then choose round trip if you drive back the same day. The page doubles the miles for you.</p>
+          </details>
+          <details>
+            <summary>Why days per month instead of weeks?</summary>
+            <p>Commutes skip holidays and remote days. A day count matches the month you actually drive better than splitting 52 weeks by 12.</p>
+          </details>
+          <details>
+            <summary>Can I use this for an electric car?</summary>
+            <p>This page is built for gallons and MPG. It does not price kilowatt-hours or charging at home.</p>
+          </details>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="card">
+        <h3>Related Calculators</h3>
+        <div class="side-links">
+          <a href="car-affordability.html">Car Affordability Calculator</a>
+          <a href="lease-vs-buy.html">Lease vs Buy Calculator</a>
+          <a href="car-loan.html">Car Loan Payment Calculator</a>
+          <a href="loan-payment.html">Loan Payment Calculator</a>
+          <a href="index.html?cat=auto">All Auto tools</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    function money(n) {
+      const sign = n < 0 ? '-' : '';
+      return sign + '$' + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function money3(n) {
+      const sign = n < 0 ? '-' : '';
+      return sign + '$' + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+    }
+    function num(n, digits) {
+      return n.toLocaleString(undefined, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    }
+    function round2(n) {
+      return Math.round(n * 100) / 100;
+    }
+    function field(id) {
+      return Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+    }
+    function calc() {
+      const miles = field('miles');
+      const mult = parseFloat(document.getElementById('trip').value) || 1;
+      const days = field('days');
+      const mpg = field('mpg');
+      const gallon = field('gallon');
+      const tripMiles = miles * mult;
+      const gallons = mpg > 0 ? tripMiles / mpg : 0;
+      const tripCost = round2(gallons * gallon);
+      const monthCost = round2(tripCost * days);
+      const yearCost = round2(monthCost * 12);
+      const perMile = mpg > 0 ? gallon / mpg : 0;
+      document.getElementById('tripMiles').textContent = num(tripMiles, tripMiles % 1 === 0 ? 0 : 1);
+      document.getElementById('gal').textContent = num(gallons, 2);
+      document.getElementById('tripCost').textContent = money(tripCost);
+      document.getElementById('monthGal').textContent = num(gallons * days, 2);
+      document.getElementById('month').textContent = money(monthCost);
+      document.getElementById('year').textContent = money(yearCost);
+      document.getElementById('perMile').textContent = money3(perMile);
+    }
+    calc();
+  </script>
+</body>
+</html>

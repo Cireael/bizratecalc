@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon FBA Profit Margin Calculator (2026)</title>
+  <meta name="description" content="Calculate Amazon referral fees, FBA fulfillment cost, net profit, and product margin.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-weight: 600; background: white; }
+    .res-box { background: #f1f5f9; border-radius: 10px; padding: 20px; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #cbd5e1; }
+    .row:last-child { border-bottom: none; }
+    .val { font-size: 1.25rem; font-weight: 700; }
+    .green { color: var(--green); font-size: 1.5rem; }
+    .red { color: #ef4444; }
+    .seo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 30px; }
+    .seo h2 { font-size: 1.3rem; margin: 16px 0 8px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-bottom: 12px; }
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq details:first-of-type { border-top: none; padding-top: 0; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .side-links { font-size: 0.9rem; margin-top: 10px; }
+    .side-links a { color: var(--primary); text-decoration: none; display: block; margin-bottom: 8px; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main>
+      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="card">
+        <h1>Amazon FBA Profit Margin Calculator</h1>
+        <p class="sub">Estimate referral fees, FBA fulfillment, net profit, and margin on a product.</p>
+        <div class="group">
+          <label for="price">Selling Price ($)</label>
+          <input type="number" id="price" value="29.99" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="cost">Product Cost ($)</label>
+          <input type="number" id="cost" value="8.50" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="referral">Amazon Referral Fee (%)</label>
+          <input type="number" id="referral" value="15" min="0" max="100" step="0.1" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="fba">FBA Fulfillment Fee ($)</label>
+          <input type="number" id="fba" value="5.40" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="other">Other Fees / Ads per Unit ($)</label>
+          <input type="number" id="other" value="1.00" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="res-box">
+          <div class="row"><span>Referral Fee:</span><span class="val red" id="refFee">$4.50</span></div>
+          <div class="row"><span>Total Amazon + Fees:</span><span class="val red" id="amazonFees">$10.90</span></div>
+          <div class="row"><span>Total Costs:</span><span class="val" id="totalCost">$19.40</span></div>
+          <div class="row"><span>Net Profit:</span><span class="val green" id="profit">$10.59</span></div>
+          <div class="row"><span>Profit Margin:</span><span class="val green" id="margin">35.3%</span></div>
+        </div>
+      </div>
+      <div class="seo">
+        <h2>How to Read Amazon FBA Margins Before You Source a Product</h2>
+        <p>A strong retail price means little if Amazon’s cut and fulfillment leave thin profit. FBA sellers pay a category referral percentage plus a fulfillment fee based on size and weight, and many also spend on ads or coupons. Running those numbers before you order inventory is the difference between a scalable SKU and a warehouse of break-even boxes.</p>
+        <p>Start with the customer price and your landed product cost. Apply the referral rate for your category—often near 15% for many goods, though some niches differ—and add the FBA fulfillment fee from Amazon’s current size-tier table. Layer in per-unit advertising or miscellaneous fees if you expect them. What remains is net profit; divide by selling price for margin. That percentage is your stress test against returns, storage, and price wars.</p>
+        <p>Healthy FBA margins usually leave room after ads. A product that shows 35% before PPC may compress quickly once you bid for the Buy Box. Use this calculator to model optimistic and ad-heavy scenarios. If margin collapses under realistic fees, raise price, cut cost, or walk away. Compare results with a general profit margin tool when you sell the same item on Shopify or Etsy and need a channel-by-channel view.</p>
+        <p>Fees change. Recheck referral categories and FBA rates whenever Amazon updates its schedule, and revisit your sheet after dimensional weight or packaging changes. Treat every new ASIN as a fresh margin problem, not a copy of your last winner.</p>
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>What referral fee should I enter?</summary>
+            <p>Use the percentage for your product category in Seller Central. Fifteen percent is a common planning default, not a universal rate.</p>
+          </details>
+          <details>
+            <summary>Where do I find the FBA fulfillment fee?</summary>
+            <p>Amazon publishes FBA fulfillment fees by size tier and weight. Enter the per-unit fee that matches your packaged product.</p>
+          </details>
+          <details>
+            <summary>Does this include monthly storage fees?</summary>
+            <p>Not automatically. Put an estimated storage or long-term storage amount in “Other Fees” if you want it in the unit margin.</p>
+          </details>
+          <details>
+            <summary>What margin is “good” for FBA?</summary>
+            <p>Targets vary, but many sellers look for enough buffer after ads—often well above a slim single-digit margin—before committing to inventory.</p>
+          </details>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="card">
+        <h3>Related Calculators</h3>
+        <div class="side-links">
+          <a href="profit-margin.html">Profit Margin &amp; Markup Calculator</a>
+          <a href="shopify-fee.html">Shopify Fee Calculator</a>
+          <a href="etsy-fees.html">Etsy Seller Fees Calculator</a>
+          <a href="paypal-calc.html">PayPal &amp; Stripe Fee Calculator</a>
+          <a href="index.html?cat=ecommerce">All E-Commerce tools</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    function money(n) {
+      return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function calc() {
+      const price = Math.max(0, parseFloat(document.getElementById('price').value) || 0);
+      const cost = Math.max(0, parseFloat(document.getElementById('cost').value) || 0);
+      const refPct = Math.max(0, parseFloat(document.getElementById('referral').value) || 0) / 100;
+      const fba = Math.max(0, parseFloat(document.getElementById('fba').value) || 0);
+      const other = Math.max(0, parseFloat(document.getElementById('other').value) || 0);
+      const refFee = price * refPct;
+      const amazonFees = refFee + fba + other;
+      const totalCost = cost + amazonFees;
+      const profit = price - totalCost;
+      const margin = price > 0 ? (profit / price) * 100 : 0;
+      document.getElementById('refFee').innerText = money(refFee);
+      document.getElementById('amazonFees').innerText = money(amazonFees);
+      document.getElementById('totalCost').innerText = money(totalCost);
+      const profitEl = document.getElementById('profit');
+      profitEl.innerText = money(profit);
+      profitEl.className = 'val ' + (profit >= 0 ? 'green' : 'red');
+      const marginEl = document.getElementById('margin');
+      marginEl.innerText = margin.toFixed(1) + '%';
+      marginEl.className = 'val ' + (margin >= 0 ? 'green' : 'red');
+    }
+    calc();
+  </script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BizRateCalc — Business, Money & Fee Calculators</title>
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .wrap { max-width: 1000px; margin: 30px auto 48px; padding: 0 20px; }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 20px; font-size: 0.95rem; }
+    .search-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 28px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input[type="search"] { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.05rem; font-weight: 600; background: white; }
+    input[type="search"]:focus { outline: 2px solid #bfdbfe; border-color: var(--primary); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip { border: 1px solid var(--border); background: var(--bg); color: var(--muted); border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+    .chip.active { background: var(--card); color: var(--primary); border-color: #bfdbfe; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .meta { margin-top: 12px; color: var(--muted); font-size: 0.85rem; }
+    .cat { margin-bottom: 28px; }
+    .cat h2 { font-size: 1.2rem; margin-bottom: 12px; }
+    .cat:target h2 { color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .tool { display: flex; flex-direction: column; gap: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; text-decoration: none; color: inherit; min-height: 148px; }
+    a.tool:hover { border-color: #bfdbfe; box-shadow: 0 4px 14px rgba(37,99,235,0.08); }
+    .tool h3 { font-size: 1rem; line-height: 1.35; }
+    .tool p { color: var(--muted); font-size: 0.88rem; flex: 1; }
+    .badge { align-self: flex-start; font-size: 0.75rem; font-weight: 700; border-radius: 999px; padding: 3px 8px; }
+    .badge.live { background: #d1fae5; color: #047857; }
+    .badge.soon { background: #f1f5f9; color: var(--muted); }
+    .empty { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; color: var(--muted); }
+    .empty.show { display: block; }
+    [hidden] { display: none !important; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html" aria-current="page">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="ad">AdSense Top Banner (728x90)</div>
+    <h1>Calculators for rates, fees, and payouts</h1>
+    <p class="sub">Search the library or browse five categories. Every freelance, e-commerce, debt, real estate, and auto calculator is ready to use.</p>
+    <div class="search-card">
+      <label for="q">Search calculators</label>
+      <input type="search" id="q" placeholder="Try PayPal, mortgage, FBA, car loan…" autocomplete="off">
+      <div class="chips" role="toolbar" aria-label="Filter by category">
+        <button type="button" class="chip active" data-cat="all">All</button>
+        <button type="button" class="chip" data-cat="freelance">Freelance</button>
+        <button type="button" class="chip" data-cat="e-commerce">E-Commerce</button>
+        <button type="button" class="chip" data-cat="debt-money">Debt &amp; Money</button>
+        <button type="button" class="chip" data-cat="real-estate">Real Estate</button>
+        <button type="button" class="chip" data-cat="auto">Auto</button>
+      </div>
+      <p class="meta" id="count" aria-live="polite"></p>
+    </div>
+
+    <section class="cat" id="freelance" data-cat="freelance">
+      <h2>Freelance</h2>
+      <div class="grid">
+        <a class="tool" href="paypal-calc.html" data-search="paypal stripe fee calculator processing payout invoice freelance receive net">
+          <h3>PayPal &amp; Stripe Fee Calculator</h3>
+          <p>Processing fee and the amount you actually keep, or the invoice total for a target net.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+        <a class="tool" href="freelance-rate.html" data-search="freelance hourly rate billable income goal expenses tax vacation day rate">
+          <h3>Freelance Hourly Rate</h3>
+          <p>Turn a yearly income goal, expenses, taxes, and vacation weeks into a minimum hourly rate.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+        <a class="tool" href="upwork-fee.html" data-search="upwork fiverr fee service freelancer marketplace payout commission 10% 20%">
+          <h3>Upwork &amp; Fiverr Fee Calculator</h3>
+          <p>Marketplace commissions at 10% and 20%, with receive and quote-to-client modes.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+        <a class="tool" href="salary-hourly.html" data-search="salary hourly daily monthly converter wage annual hours week">
+          <h3>Salary to Hourly &amp; Daily Rate</h3>
+          <p>Convert an annual salary into hourly, daily, and monthly rates from your workweek.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+        <a class="tool" href="overtime-pay.html" data-search="overtime pay double time 1.5x 2x wage weekly hours">
+          <h3>Overtime Pay Calculator</h3>
+          <p>Weekly pay with regular hours plus overtime at 1.5× and double-time at 2×.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+        <a class="tool" href="self-employment-tax.html" data-search="1099 self employment tax set aside quarterly freelance income se">
+          <h3>Self-Employment Tax Set-Aside</h3>
+          <p>Estimate the slice of a freelance payment to reserve for SE tax and income tax.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="cat" id="e-commerce" data-cat="e-commerce">
+      <h2>E-Commerce</h2>
+      <div class="grid">
+        <a class="tool" href="amazon-fba-margin.html" data-search="amazon fba margin referral fulfillment seller profit">
+          <h3>Amazon FBA Margin</h3>
+          <p>Referral fee, fulfillment, and profit left on a product after Amazon’s cut.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+        <a class="tool" href="shopify-fee.html" data-search="shopify fee card rate payments payout order">
+          <h3>Shopify Fee Calculator</h3>
+          <p>Card processing on an order and the payout after Shopify Payments.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+        <a class="tool" href="etsy-fees.html" data-search="etsy seller fees listing transaction payment offsite ads">
+          <h3>Etsy Seller Fees</h3>
+          <p>Listing, transaction, and payment fees on a single sale.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+        <a class="tool" href="profit-margin.html" data-search="profit margin markup break even price cost ecommerce">
+          <h3>Profit Margin</h3>
+          <p>Margin and markup from cost and selling price, plus a break-even price.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="cat" id="debt-money" data-cat="debt-money">
+      <h2>Debt &amp; Money</h2>
+      <div class="grid">
+        <a class="tool" href="loan-payment.html" data-search="loan payment amortization interest term personal monthly">
+          <h3>Loan Payment</h3>
+          <p>Monthly payment from amount, interest rate, and term.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+        <a class="tool" href="credit-card-payoff.html" data-search="credit card payoff balance apr minimum interest months">
+          <h3>Credit Card Payoff</h3>
+          <p>How long a balance takes to clear, and the interest you pay along the way.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+        <a class="tool" href="debt-to-income.html" data-search="debt to income dti ratio mortgage qualifying monthly">
+          <h3>Debt-to-Income Ratio</h3>
+          <p>Monthly debt payments compared with gross income.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+        <a class="tool" href="compound-interest.html" data-search="compound interest savings deposit growth apy">
+          <h3>Compound Interest</h3>
+          <p>How savings grow with a rate and regular deposits.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="cat" id="real-estate" data-cat="real-estate">
+      <h2>Real Estate</h2>
+      <div class="grid">
+        <a class="tool" href="mortgage-payment.html" data-search="mortgage payment home loan principal interest piti housing">
+          <h3>Mortgage Payment</h3>
+          <p>Principal and interest, with taxes and insurance in the monthly housing cost.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+        <a class="tool" href="rent-vs-buy.html" data-search="rent vs buy homeownership compare monthly cost">
+          <h3>Rent vs Buy</h3>
+          <p>Put rent next to the monthly cost of owning the same home.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+        <a class="tool" href="rental-roi.html" data-search="rental roi cash flow property investment return mortgage yield">
+          <h3>Rental ROI</h3>
+          <p>Cash flow and return after mortgage, tax, and operating costs.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+        <a class="tool" href="cap-rate.html" data-search="cap rate capitalization noi property price net operating income">
+          <h3>Cap Rate</h3>
+          <p>Net operating income divided by the property price.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="cat" id="auto" data-cat="auto">
+      <h2>Auto</h2>
+      <div class="grid">
+        <a class="tool" href="car-loan.html" data-search="car loan payment auto finance vehicle monthly down payment rate term">
+          <h3>Car Loan Payment</h3>
+          <p>Monthly payment on a vehicle loan from price, down payment, rate, and term.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+        <a class="tool" href="lease-vs-buy.html" data-search="lease vs buy car total cost mileage residual equity">
+          <h3>Lease vs Buy</h3>
+          <p>Compare the total cost of leasing a car with buying it.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+        <a class="tool" href="fuel-cost.html" data-search="fuel cost gas commute mpg miles monthly gallon">
+          <h3>Fuel Cost</h3>
+          <p>What a commute costs in gas from miles, mpg, and price per gallon.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+        <a class="tool" href="car-affordability.html" data-search="car affordability budget income payment vehicle 20/4/10 rule">
+          <h3>Car Affordability</h3>
+          <p>A 20/4/10 purchase budget from income and the monthly payment you want.</p>
+          <span class="badge live">Open calculator</span>
+        </a>
+      </div>
+    </section>
+
+    <p class="empty" id="empty">No calculators match that search. Try a category chip or a shorter word, such as fee, loan, or mortgage.</p>
+
+    <section class="search-card" style="margin-top:8px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">Related Calculators</h2>
+      <p class="sub" style="margin-bottom:12px;">Jump into freelance, tax, and e-commerce tools.</p>
+      <div class="side-links" style="font-size:0.95rem;">
+        <p style="margin:0 0 8px;"><a href="self-employment-tax.html" style="color:var(--primary);text-decoration:none;font-weight:600;">Self-Employment Tax Set-Aside</a></p>
+        <p style="margin:0 0 8px;"><a href="amazon-fba-margin.html" style="color:var(--primary);text-decoration:none;font-weight:600;">Amazon FBA Profit Margin</a></p>
+        <p style="margin:0 0 8px;"><a href="shopify-fee.html" style="color:var(--primary);text-decoration:none;font-weight:600;">Shopify Fee Calculator</a></p>
+        <p style="margin:0 0 8px;"><a href="etsy-fees.html" style="color:var(--primary);text-decoration:none;font-weight:600;">Etsy Seller Fees Calculator</a></p>
+        <p style="margin:0 0 8px;"><a href="profit-margin.html" style="color:var(--primary);text-decoration:none;font-weight:600;">Profit Margin &amp; Markup Calculator</a></p>
+        <p style="margin:0;"><a href="paypal-calc.html" style="color:var(--primary);text-decoration:none;font-weight:600;">PayPal &amp; Stripe Fee Calculator</a></p>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    const q = document.getElementById('q');
+    const count = document.getElementById('count');
+    const empty = document.getElementById('empty');
+    const chips = [...document.querySelectorAll('.chip')];
+    const cats = [...document.querySelectorAll('.cat')];
+    let catFilter = 'all';
+    const catFromParam = {
+      freelance: 'freelance',
+      ecommerce: 'e-commerce',
+      debt: 'debt-money',
+      realestate: 'real-estate',
+      auto: 'auto'
+    };
+    const paramFromCat = {
+      freelance: 'freelance',
+      'e-commerce': 'ecommerce',
+      'debt-money': 'debt',
+      'real-estate': 'realestate',
+      auto: 'auto'
+    };
+
+    function apply() {
+      const query = q.value.trim().toLowerCase();
+      let n = 0;
+      cats.forEach(cat => {
+        const catOk = catFilter === 'all' || cat.dataset.cat === catFilter;
+        let shown = 0;
+        cat.querySelectorAll('.tool').forEach(tool => {
+          const hay = (tool.dataset.search + ' ' + tool.textContent).toLowerCase();
+          const ok = catOk && (!query || hay.includes(query));
+          tool.hidden = !ok;
+          if (ok) { shown++; n++; }
+        });
+        cat.hidden = shown === 0;
+      });
+      empty.classList.toggle('show', n === 0);
+      count.textContent = n + (n === 1 ? ' calculator' : ' calculators');
+    }
+
+    function setCat(id) {
+      catFilter = id;
+      chips.forEach(chip => chip.classList.toggle('active', chip.dataset.cat === id));
+      apply();
+    }
+
+    function catFromUrl() {
+      const param = new URLSearchParams(location.search).get('cat');
+      return catFromParam[param] || 'all';
+    }
+
+    function openAtTop() {
+      if (location.hash) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+      window.scrollTo(0, 0);
+    }
+
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      setCat(chip.dataset.cat);
+      const url = new URL(location.href);
+      url.hash = '';
+      const param = paramFromCat[chip.dataset.cat];
+      if (param) url.searchParams.set('cat', param);
+      else url.searchParams.delete('cat');
+      history.replaceState(null, '', url.pathname + url.search);
+    }));
+    q.addEventListener('input', apply);
+    setCat(catFromUrl());
+    openAtTop();
+    window.addEventListener('pageshow', openAtTop);
+  </script>
+</body>
+</html>

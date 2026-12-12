@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rental Property ROI &amp; Cash Flow Calculator (2026)</title>
+  <meta name="description" content="Calculate rental cash flow and cash-on-cash return after the mortgage, property tax, insurance, vacancy, and maintenance.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .section-label { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--primary); margin: 4px 0 14px; }
+    .group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-weight: 600; background: white; }
+    .res-box { background: #f1f5f9; border-radius: 10px; padding: 20px; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #cbd5e1; }
+    .row:last-child { border-bottom: none; }
+    .val { font-size: 1.25rem; font-weight: 700; text-align: right; }
+    .green { color: var(--green); font-size: 1.5rem; }
+    .red { color: #ef4444; }
+    .pos { color: var(--green); }
+    .neg { color: #ef4444; font-size: 1.5rem; }
+    .seo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 30px; }
+    .seo h2 { font-size: 1.3rem; margin: 16px 0 8px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-bottom: 12px; }
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq details:first-of-type { border-top: none; padding-top: 0; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .side-links { font-size: 0.9rem; margin-top: 10px; }
+    .side-links a { color: var(--primary); text-decoration: none; display: block; margin-bottom: 8px; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main>
+      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="card">
+        <h1>Rental Property ROI &amp; Cash Flow</h1>
+        <p class="sub">Monthly cash flow and cash-on-cash return after the mortgage, taxes, and operating costs.</p>
+        <p class="section-label">Purchase &amp; loan</p>
+        <div class="group">
+          <label for="price">Purchase Price ($)</label>
+          <input type="number" id="price" value="275000" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="down">Down Payment ($)</label>
+          <input type="number" id="down" value="55000" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="rate">Annual Interest Rate (%)</label>
+          <input type="number" id="rate" value="6.5" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="years">Loan Term (years)</label>
+          <input type="number" id="years" value="30" min="0" step="1" oninput="calc()">
+        </div>
+        <p class="section-label">Income &amp; costs</p>
+        <div class="group">
+          <label for="rent">Monthly Rent ($)</label>
+          <input type="number" id="rent" value="2100" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="vacancy">Vacancy Allowance (%)</label>
+          <input type="number" id="vacancy" value="5" min="0" step="0.1" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="tax">Annual Property Tax ($)</label>
+          <input type="number" id="tax" value="3000" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="ins">Annual Insurance ($)</label>
+          <input type="number" id="ins" value="1200" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="maint">Monthly Maintenance ($)</label>
+          <input type="number" id="maint" value="175" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="res-box">
+          <div class="row"><span>Loan Amount:</span><span class="val" id="loan">$220,000.00</span></div>
+          <div class="row"><span>Monthly Mortgage:</span><span class="val" id="pi">$1,390.55</span></div>
+          <div class="row"><span>Vacancy Allowance:</span><span class="val" id="vac">$105.00</span></div>
+          <div class="row"><span>Tax, Insurance, Maintenance:</span><span class="val" id="hold">$525.00</span></div>
+          <div class="row"><span>Monthly Net Cash Flow:</span><span class="val green" id="cf">$79.45</span></div>
+          <div class="row"><span>Annual Net Cash Flow:</span><span class="val" id="cfYear">$953.40</span></div>
+          <div class="row"><span>Cash-on-Cash Return:</span><span class="val pos" id="coc">1.73%</span></div>
+        </div>
+      </div>
+      <div class="seo">
+        <h2>How Rental Cash Flow and Cash-on-Cash Return Are Calculated</h2>
+        <p>A rental looks profitable when the rent check covers the mortgage. What decides whether it pays you is the cash left after the loan, property tax, insurance, maintenance, and empty months. This calculator builds that monthly and yearly cash flow, then divides the yearly figure by the cash you invested to produce a cash-on-cash return.</p>
+        <p>The loan is the purchase price minus the down payment. A down payment larger than the price leaves a loan of zero, and the cash invested is the price. Principal and interest use a fixed payment. The monthly rate is the annual rate divided by 12, and the payment brings the balance to zero at the end of the term. Vacancy is a percent of monthly rent. Tax and insurance are yearly bills split by 12. Maintenance is a reserve for repairs and dues. Monthly net cash flow is rent, minus those operating items, minus the mortgage. Annual cash flow is the monthly result times 12. Cash-on-cash return is annual cash flow divided by the cash you put in.</p>
+        <p>The sample property costs $275,000 with $55,000 down, a 6.5% rate, and a 30-year term. Rent is $2,100, vacancy is 5%, tax is $3,000 a year, insurance is $1,200 a year, and maintenance is $175 a month. The loan is $220,000 and principal and interest are $1,390.55. Vacancy sets aside $105.00. Tax, insurance, and maintenance take $525.00. Monthly cash flow is $79.45, or $953.40 a year, a 1.73% return on the down payment. Figures update as you type.</p>
+        <p>Closing costs, mortgage insurance, property management, owner-paid utilities, and tax on the rental income are left out. Raise maintenance if you pay a manager. This result is cash after the mortgage. Cap rate ignores the loan and divides net operating income by price. Screen a building before debt with the <a href="cap-rate.html">cap rate calculator</a>, and check the payment alone with the <a href="mortgage-payment.html">mortgage calculator</a>.</p>
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>Why is cash-on-cash so much lower than the rent looks?</summary>
+            <p>The return is measured on cash you invested, after the mortgage has taken most of the rent. A small monthly surplus divided by a large down payment is a modest percentage.</p>
+          </details>
+          <details>
+            <summary>Does the mortgage belong in this cash flow?</summary>
+            <p>Yes. Cash flow here is what you keep after principal and interest. For income before the loan, use the cap rate calculator.</p>
+          </details>
+          <details>
+            <summary>What should I type for maintenance?</summary>
+            <p>A monthly reserve for repairs, HOA dues, and small replacements. If a manager takes a cut of the rent, add that amount here too.</p>
+          </details>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="card">
+        <h3>Related Calculators</h3>
+        <div class="side-links">
+          <a href="cap-rate.html">Cap Rate Calculator</a>
+          <a href="mortgage-payment.html">Mortgage Payment Calculator</a>
+          <a href="rent-vs-buy.html">Rent vs Buy Calculator</a>
+          <a href="loan-payment.html">Loan Payment Calculator</a>
+          <a href="debt-to-income.html">Debt-to-Income Ratio Calculator</a>
+          <a href="index.html?cat=realestate">All Real Estate tools</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    function money(n) {
+      const sign = n < 0 ? '-' : '';
+      return sign + '$' + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function pct(n, digits) {
+      return n.toLocaleString(undefined, { minimumFractionDigits: digits, maximumFractionDigits: digits }) + '%';
+    }
+    function round2(n) {
+      return Math.round(n * 100) / 100;
+    }
+    function field(id) {
+      return Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+    }
+    function payment(principal, annualRate, months) {
+      if (principal <= 0 || months <= 0) return 0;
+      const r = annualRate / 100 / 12;
+      if (r === 0) return principal / months;
+      const pow = Math.pow(1 + r, months);
+      return principal * r * pow / (pow - 1);
+    }
+    function calc() {
+      const price = field('price');
+      const down = field('down');
+      const rate = field('rate');
+      const years = field('years');
+      const rent = field('rent');
+      const loan = round2(Math.max(0, price - down));
+      const cashIn = round2(Math.min(down, price));
+      const months = Math.max(0, Math.round(years * 12));
+      const pi = round2(payment(loan, rate, months));
+      const vacMo = round2(rent * field('vacancy') / 100);
+      const taxMo = round2(field('tax') / 12);
+      const insMo = round2(field('ins') / 12);
+      const holding = round2(taxMo + insMo + field('maint'));
+      const operating = round2(vacMo + holding);
+      const cfMo = round2(rent - operating - pi);
+      const cfYr = round2(cfMo * 12);
+      const cfEl = document.getElementById('cf');
+      const cocEl = document.getElementById('coc');
+      document.getElementById('loan').textContent = money(loan);
+      document.getElementById('pi').textContent = money(pi);
+      document.getElementById('vac').textContent = money(vacMo);
+      document.getElementById('hold').textContent = money(holding);
+      cfEl.textContent = money(cfMo);
+      cfEl.classList.remove('green', 'neg');
+      cfEl.classList.add(cfMo >= 0 ? 'green' : 'neg');
+      document.getElementById('cfYear').textContent = money(cfYr);
+      cocEl.classList.remove('pos', 'red');
+      if (cashIn > 0) {
+        const coc = cfYr / cashIn * 100;
+        cocEl.textContent = pct(coc, 2);
+        cocEl.classList.add(coc >= 0 ? 'pos' : 'red');
+      } else {
+        cocEl.textContent = '—';
+      }
+    }
+    calc();
+  </script>
+</body>
+</html>

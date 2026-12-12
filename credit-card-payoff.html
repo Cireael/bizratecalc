@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Payoff Calculator (2026)</title>
+  <meta name="description" content="See how many months it takes to pay off a credit card balance and how much interest you will pay.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-weight: 600; background: white; }
+    .res-box { background: #f1f5f9; border-radius: 10px; padding: 20px; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #cbd5e1; }
+    .row:last-child { border-bottom: none; }
+    .val { font-size: 1.25rem; font-weight: 700; text-align: right; }
+    .green { color: var(--green); font-size: 1.5rem; }
+    .red { color: #ef4444; }
+    .bad { color: #ef4444; font-size: 1.5rem; }
+    .note { margin-top: 16px; background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; border-radius: 8px; padding: 12px 14px; font-size: 0.9rem; }
+    .seo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 30px; }
+    .seo h2 { font-size: 1.3rem; margin: 16px 0 8px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-bottom: 12px; }
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq details:first-of-type { border-top: none; padding-top: 0; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .side-links { font-size: 0.9rem; margin-top: 10px; }
+    .side-links a { color: var(--primary); text-decoration: none; display: block; margin-bottom: 8px; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main>
+      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="card">
+        <h1>Credit Card Payoff Calculator</h1>
+        <p class="sub">Months to clear a balance, and the interest you pay along the way.</p>
+        <div class="group">
+          <label for="balance">Card Balance ($)</label>
+          <input type="number" id="balance" value="5000" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="apr">Annual Percentage Rate (%)</label>
+          <input type="number" id="apr" value="22" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="payment">Monthly Payment ($)</label>
+          <input type="number" id="payment" value="200" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="res-box">
+          <div class="row"><span>Time to Pay Off:</span><span class="val green" id="time">2 years 10 months</span></div>
+          <div class="row"><span>Number of Payments:</span><span class="val" id="months">34</span></div>
+          <div class="row"><span>Total Paid:</span><span class="val" id="paid">$6,749.90</span></div>
+          <div class="row"><span>Total Interest:</span><span class="val red" id="interest">$1,749.90</span></div>
+        </div>
+        <p class="note" id="note" hidden></p>
+      </div>
+      <div class="seo">
+        <h2>How Credit Card Payoff Time Is Calculated</h2>
+        <p>A credit card does not use one fixed installment the way a personal loan does. Interest is charged on whatever balance remains, and your payment has to beat that interest or the debt never ends. This calculator walks the balance forward one statement at a time until it hits zero, then reports the number of months and the interest paid along the way.</p>
+        <p>Start with balance B. The monthly rate r is the APR divided by 12 and then by 100, so 22% APR is about 0.01833 per month. Each month the tool adds interest of B × r, rounded to the nearest cent, then applies your payment. The remainder is next month’s balance. The last payment is usually smaller than your set amount, because you only owe the leftover balance plus that month’s interest. Total interest is the sum of the monthly charges. Total paid is the original balance plus that interest.</p>
+        <p>When the payment stays constant and always exceeds interest, a closed form gives the same span before cent rounding: months = −ln(1 − r × B / payment) ÷ ln(1 + r). The statement loop is what this page uses, because it also handles the partial final payment. If the payment is less than or equal to the interest due, the balance stays flat or grows. The page stops and shows that interest charge so you can raise the payment.</p>
+        <p>The sample is a $5,000 balance at 22% APR with a $200 payment. Interest in month one is $91.67, the balance clears in 34 months (2 years and 10 months), and interest comes to $1,749.90. The model assumes a fixed APR, no new purchases, and no annual fees or late fees. A promo rate that expires will take longer than this estimate. Minimum payments often sit close to the interest line, which is why a modest balance can linger for years. Compare a fixed loan payoff on the <a href="loan-payment.html">loan payment calculator</a> if you are considering a consolidation offer.</p>
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>Why won’t a small payment ever clear the card?</summary>
+            <p>If the payment is less than or equal to this month’s interest, nothing is left to reduce principal. The balance stays put or grows. The note under the results shows the interest you need to beat.</p>
+          </details>
+          <details>
+            <summary>Does the last payment equal the amount I typed?</summary>
+            <p>Usually not. Earlier payments are the full amount you entered. The final payment is only the remaining balance plus that month’s interest, so total paid is a bit under payment × months.</p>
+          </details>
+          <details>
+            <summary>What does this leave out?</summary>
+            <p>New charges, annual fees, late fees, and a rate that changes. Rewards do not change the math unless you apply them to the balance. Check the APR on your statement before you lock a plan.</p>
+          </details>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="card">
+        <h3>Related Calculators</h3>
+        <div class="side-links">
+          <a href="loan-payment.html">Loan Payment Calculator</a>
+          <a href="debt-to-income.html">Debt-to-Income Ratio Calculator</a>
+          <a href="compound-interest.html">Compound Interest Calculator</a>
+          <a href="mortgage-payment.html">Mortgage Payment Calculator</a>
+          <a href="rent-vs-buy.html">Rent vs Buy Calculator</a>
+          <a href="index.html?cat=debt">All Debt &amp; Money tools</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    function money(n) {
+      return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function round2(n) {
+      return Math.round(n * 100) / 100;
+    }
+    function duration(months) {
+      const y = Math.floor(months / 12);
+      const m = months % 12;
+      const ys = y === 1 ? '1 year' : y + ' years';
+      const ms = m === 1 ? '1 month' : m + ' months';
+      if (y === 0) return ms;
+      if (m === 0) return ys;
+      return ys + ' ' + ms;
+    }
+    function calc() {
+      const balance = Math.max(0, parseFloat(document.getElementById('balance').value) || 0);
+      const apr = Math.max(0, parseFloat(document.getElementById('apr').value) || 0);
+      const payment = round2(Math.max(0, parseFloat(document.getElementById('payment').value) || 0));
+      const note = document.getElementById('note');
+      const r = apr / 100 / 12;
+      note.hidden = true;
+      note.textContent = '';
+
+      const timeEl = document.getElementById('time');
+      if (balance <= 0) {
+        timeEl.className = 'val green';
+        timeEl.textContent = 'Paid off';
+        document.getElementById('months').textContent = '0';
+        document.getElementById('paid').textContent = money(0);
+        document.getElementById('interest').textContent = money(0);
+        return;
+      }
+
+      let bal = round2(balance);
+      let months = 0;
+      let interest = 0;
+      let paid = 0;
+      let trappedAt = 0;
+      const cap = 600;
+
+      while (bal > 0 && months < cap) {
+        const intr = round2(bal * r);
+        if (payment <= intr) {
+          trappedAt = intr;
+          break;
+        }
+        const due = round2(bal + intr);
+        const pay = Math.min(payment, due);
+        interest = round2(interest + intr);
+        paid = round2(paid + pay);
+        bal = round2(due - pay);
+        months += 1;
+      }
+
+      if (trappedAt > 0 || payment <= 0) {
+        const dueNow = round2(balance * r);
+        timeEl.className = 'val bad';
+        timeEl.textContent = 'Will not pay off';
+        document.getElementById('months').textContent = '—';
+        document.getElementById('paid').textContent = '—';
+        document.getElementById('interest').textContent = '—';
+        note.hidden = false;
+        note.textContent = payment <= 0
+          ? 'Enter a monthly payment greater than zero. At a ' + apr.toLocaleString(undefined, { maximumFractionDigits: 2 }) + '% APR, interest this month is ' + money(dueNow) + '.'
+          : 'This payment does not cover monthly interest of ' + money(dueNow) + '. Raise the payment above that amount or the balance will not shrink.';
+        return;
+      }
+
+      if (bal > 0) {
+        timeEl.className = 'val bad';
+        timeEl.textContent = 'Over 50 years';
+        document.getElementById('months').textContent = '600+';
+        document.getElementById('paid').textContent = '—';
+        document.getElementById('interest').textContent = '—';
+        note.hidden = false;
+        note.textContent = 'At this payment the balance is still open after 600 months. Increase the monthly payment to see a full payoff date.';
+        return;
+      }
+
+      timeEl.className = 'val green';
+      timeEl.textContent = duration(months);
+      document.getElementById('months').textContent = String(months);
+      document.getElementById('paid').textContent = money(paid);
+      document.getElementById('interest').textContent = money(interest);
+    }
+    calc();
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — BizRateCalc</title>
+  <meta name="description" content="Contact BizRateCalc at support@bizratecalc.com. Send a message about a calculator, a correction, privacy, or advertising.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .wrap { max-width: 800px; margin: 30px auto 48px; padding: 0 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .prose p { margin-bottom: 12px; }
+    .prose a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    .prose a:hover { text-decoration: underline; }
+    .email-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #f1f5f9; border-radius: 10px; padding: 16px 18px; margin-bottom: 24px; }
+    .email-card span { color: var(--muted); font-size: 0.88rem; font-weight: 600; display: block; }
+    .email-card a { color: var(--primary); font-weight: 800; font-size: 1.05rem; text-decoration: none; }
+    .email-card a:hover { text-decoration: underline; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) { .row2 { grid-template-columns: 1fr; } }
+    .group { margin-bottom: 16px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select, textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; font-weight: 600; background: white; color: var(--text); }
+    textarea { min-height: 140px; resize: vertical; font-weight: 500; line-height: 1.5; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid #bfdbfe; border-color: var(--primary); }
+    .group.has-error input, .group.has-error select, .group.has-error textarea { border-color: #ef4444; }
+    .field-error { color: #ef4444; font-size: 0.82rem; font-weight: 600; margin-top: 6px; }
+    .send { background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 12px 18px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    .send:hover { background: #1d4ed8; }
+    .hint { color: var(--muted); font-size: 0.85rem; margin-top: 10px; }
+    .success { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 10px; padding: 16px 18px; margin-top: 18px; }
+    .success[hidden] { display: none; }
+    .success strong { display: block; margin-bottom: 6px; }
+    .success p { margin-bottom: 8px; }
+    .success a { color: #047857; font-weight: 700; }
+    .preview { white-space: pre-wrap; background: white; border-radius: 8px; padding: 12px; margin-top: 8px; color: var(--text); font-size: 0.9rem; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap">
+    <article class="card prose">
+      <h1>Contact Us</h1>
+      <p class="sub">Questions about a result, a rate that looks out of date, privacy, or advertising all go to the same inbox.</p>
+      <div class="email-card">
+        <div>
+          <span>Email</span>
+          <a href="mailto:support@bizratecalc.com">support@bizratecalc.com</a>
+        </div>
+      </div>
+      <p>Use the form to prepare a message. It opens a draft in your email app addressed to support@bizratecalc.com, with your note in the body. The site does not keep a copy of the form — if the draft does not open, send the same text to that address yourself. Please do not include card numbers, bank logins, or government ID numbers.</p>
+      <form id="contact-form" novalidate>
+        <div class="row2">
+          <div class="group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+            <p class="field-error" id="name-error" hidden></p>
+          </div>
+          <div class="group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
+            <p class="field-error" id="email-error" hidden></p>
+          </div>
+        </div>
+        <div class="group">
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic" required>
+            <option value="">Choose a topic</option>
+            <option>Calculator accuracy</option>
+            <option>Suggest a calculator</option>
+            <option>Privacy</option>
+            <option>Advertising</option>
+            <option>General question</option>
+          </select>
+          <p class="field-error" id="topic-error" hidden></p>
+        </div>
+        <div class="group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required placeholder="Which calculator, which inputs, and what you expected to see."></textarea>
+          <p class="field-error" id="message-error" hidden></p>
+        </div>
+        <button type="submit" class="send" id="send">Send message</button>
+        <p class="hint">We read messages sent to support@bizratecalc.com and reply by email when a reply is needed.</p>
+      </form>
+      <div class="success" id="form-success" hidden role="status">
+        <strong>Your message is ready to send.</strong>
+        <p>A draft to <a id="ready-mail" href="mailto:support@bizratecalc.com">support@bizratecalc.com</a> should be open in your email app. If it is not, copy the note below and send it to that address.</p>
+        <div class="preview" id="preview"></div>
+      </div>
+    </article>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    function openMailDraft(href) {
+      window.location.href = href;
+    }
+    const form = document.getElementById('contact-form');
+    const success = document.getElementById('form-success');
+    const preview = document.getElementById('preview');
+    const readyMail = document.getElementById('ready-mail');
+    const fields = ['name', 'email', 'topic', 'message'];
+
+    function showError(id, text) {
+      const input = document.getElementById(id);
+      const error = document.getElementById(id + '-error');
+      input.closest('.group').classList.toggle('has-error', Boolean(text));
+      error.hidden = !text;
+      error.textContent = text || '';
+    }
+
+    function validate() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const topic = document.getElementById('topic').value;
+      const message = document.getElementById('message').value.trim();
+      let ok = true;
+
+      if (name.length < 2) { showError('name', 'Enter your name.'); ok = false; }
+      else showError('name', '');
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('email', 'Enter a valid email address.'); ok = false; }
+      else showError('email', '');
+
+      if (!topic) { showError('topic', 'Choose a topic.'); ok = false; }
+      else showError('topic', '');
+
+      if (message.length < 10) { showError('message', 'Write at least a short message (10 characters).'); ok = false; }
+      else showError('message', '');
+
+      return ok ? { name, email, topic, message } : null;
+    }
+
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      const recheck = () => {
+        if (el.closest('.group').classList.contains('has-error')) validate();
+      };
+      el.addEventListener('input', recheck);
+      el.addEventListener('change', recheck);
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = validate();
+      if (!data) return;
+
+      const subject = 'BizRateCalc: ' + data.topic + ' — ' + data.name;
+      const body = 'Name: ' + data.name + '\nEmail: ' + data.email + '\nTopic: ' + data.topic + '\n\n' + data.message;
+      const href = 'mailto:support@bizratecalc.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+      preview.textContent = 'To: support@bizratecalc.com\nSubject: ' + subject + '\n\n' + body;
+      readyMail.href = href;
+      success.hidden = false;
+      openMailDraft(href);
+      success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</body>
+</html>

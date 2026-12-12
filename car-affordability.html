@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Affordability Calculator (2026)</title>
+  <meta name="description" content="Find a maximum car purchase price with the 20/4/10 rule from gross income, insurance, fuel, and your target payment.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .section-label { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--primary); margin: 4px 0 14px; }
+    .group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-weight: 600; background: white; }
+    .res-box { background: #f1f5f9; border-radius: 10px; padding: 20px; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #cbd5e1; }
+    .row:last-child { border-bottom: none; }
+    .val { font-size: 1.25rem; font-weight: 700; text-align: right; }
+    .green { color: var(--green); font-size: 1.5rem; }
+    .red { color: #ef4444; }
+    .pos { color: var(--green); }
+    .note { margin-top: 14px; font-size: 0.92rem; color: var(--muted); }
+    .seo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 30px; }
+    .seo h2 { font-size: 1.3rem; margin: 16px 0 8px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-bottom: 12px; }
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq details:first-of-type { border-top: none; padding-top: 0; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .side-links { font-size: 0.9rem; margin-top: 10px; }
+    .side-links a { color: var(--primary); text-decoration: none; display: block; margin-bottom: 8px; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main>
+      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="card">
+        <h1>Car Affordability Calculator</h1>
+        <p class="sub">Maximum purchase price under the 20/4/10 rule, from income and the payment you want.</p>
+        <p class="section-label">Income</p>
+        <div class="group">
+          <label for="income">Gross Annual Income ($)</label>
+          <input type="number" id="income" value="78000" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="desired">Desired Monthly Payment ($)</label>
+          <input type="number" id="desired" value="425" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="ins">Monthly Insurance ($)</label>
+          <input type="number" id="ins" value="140" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="fuel">Monthly Fuel ($)</label>
+          <input type="number" id="fuel" value="120" min="0" step="0.01" oninput="calc()">
+        </div>
+        <p class="section-label">Financing</p>
+        <div class="group">
+          <label for="rate">Annual Interest Rate (%)</label>
+          <input type="number" id="rate" value="6.9" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="years">Loan Term (years)</label>
+          <input type="number" id="years" value="4" min="0" step="1" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="down">Down Payment (%)</label>
+          <input type="number" id="down" value="20" min="0" step="0.1" oninput="calc()">
+        </div>
+        <div class="res-box">
+          <div class="row"><span>Gross Monthly Income:</span><span class="val" id="monthly">$6,500.00</span></div>
+          <div class="row"><span>Payment Used:</span><span class="val" id="used">$390.00</span></div>
+          <div class="row"><span>Amount Financed:</span><span class="val" id="loan">$16,318.08</span></div>
+          <div class="row"><span>Cash Down Payment:</span><span class="val" id="downCash">$4,079.52</span></div>
+          <div class="row"><span>Maximum Purchase Price:</span><span class="val green" id="price">$20,397.60</span></div>
+          <div class="row"><span>All-in Monthly Cost:</span><span class="val" id="allIn">$650.00</span></div>
+          <div class="row"><span>All-in Share of Income:</span><span class="val" id="share">10.0%</span></div>
+          <div class="row"><span>Guideline:</span><span class="val pos" id="guide">Within 20/4/10</span></div>
+        </div>
+        <p class="note" id="note">The 10% rule allows $390.00 for the loan payment after insurance and fuel. Your target of $425.00 is higher, so the purchase price uses $390.00.</p>
+      </div>
+      <div class="seo">
+        <h2>How the 20/4/10 Car Budget Is Calculated</h2>
+        <p>The 20/4/10 rule is a ceiling for buying a car on a loan. Put at least 20% down, finance the balance for no more than four years, and keep the all-in monthly cost at or below 10% of gross monthly income. All-in means the loan payment plus insurance plus fuel. This calculator turns the rule, your income, and the payment you want to make into a purchase price.</p>
+        <p>Gross monthly income is annual income divided by 12. Ten percent of that income is the all-in ceiling. Insurance and fuel are subtracted first. What remains is the highest loan payment the rule allows. The payment used to price the car is the lower of that allowance and the desired payment you entered. If insurance and fuel already use the full 10%, the loan payment is zero. The amount financed is the present value of that payment over the term at your interest rate. With a down payment of D percent, the price is the loan divided by (1 − D). Term and down payment stay editable, and the guideline line flags a departure from 20/4/10.</p>
+        <p>Gross income of $78,000 is $6,500 a month, so the 10% ceiling is $650. Insurance of $140 and fuel of $120 leave $390 for the loan. A desired payment of $425 is above that room, so the budget uses $390. At 6.9% for 48 months with 20% down, the loan is $16,318.08 and the maximum price is $20,397.60, with $4,079.52 cash down. All-in cost is $650, exactly 10% of monthly gross. A lower target shrinks the price. A term past four years, or a down payment under 20%, still calculates, and the check marks the miss.</p>
+        <p>This is a planning limit, not a lender approval. Sales tax and fees are not added. Price a quote with the <a href="car-loan.html">car loan calculator</a>, and take fuel from the <a href="fuel-cost.html">fuel cost calculator</a>.</p>
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>Why isn't my desired payment always the one in the price?</summary>
+            <p>The 10% rule caps the all-in cost. If your target plus insurance and fuel would pass that cap, the price uses the smaller payment the rule allows.</p>
+          </details>
+          <details>
+            <summary>Do insurance and fuel count toward the 10%?</summary>
+            <p>Yes. The rule covers the whole car, not just the loan. Set either field to zero if you want the payment alone measured against 10% of income.</p>
+          </details>
+          <details>
+            <summary>What if I want to put more than 20% down?</summary>
+            <p>Raise the down-payment percent. The price that payment can support goes up, because less of the car is financed. The guideline still passes when the down payment is at least 20% and the term is four years or less.</p>
+          </details>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="card">
+        <h3>Related Calculators</h3>
+        <div class="side-links">
+          <a href="car-loan.html">Car Loan Payment Calculator</a>
+          <a href="fuel-cost.html">Fuel &amp; Commute Cost Calculator</a>
+          <a href="lease-vs-buy.html">Lease vs Buy Calculator</a>
+          <a href="debt-to-income.html">Debt-to-Income Ratio Calculator</a>
+          <a href="loan-payment.html">Loan Payment Calculator</a>
+          <a href="index.html?cat=auto">All Auto tools</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    function money(n) {
+      const sign = n < 0 ? '-' : '';
+      return sign + '$' + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function pct(n, digits) {
+      return n.toLocaleString(undefined, { minimumFractionDigits: digits, maximumFractionDigits: digits }) + '%';
+    }
+    function round2(n) {
+      return Math.round(n * 100) / 100;
+    }
+    function field(id) {
+      return Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+    }
+    function loanFromPayment(pay, annualRate, months) {
+      if (pay <= 0 || months <= 0) return 0;
+      const r = annualRate / 100 / 12;
+      if (r === 0) return pay * months;
+      return pay * (1 - Math.pow(1 + r, -months)) / r;
+    }
+    function joinAnd(list) {
+      if (list.length <= 1) return list[0] || '';
+      if (list.length === 2) return list[0] + ' and ' + list[1];
+      return list.slice(0, -1).join(', ') + ', and ' + list[list.length - 1];
+    }
+    function calc() {
+      const annual = field('income');
+      const desired = field('desired');
+      const ins = field('ins');
+      const fuel = field('fuel');
+      const rate = field('rate');
+      const years = field('years');
+      const downPct = field('down');
+      const monthly = annual / 12;
+      const ceiling = monthly * 0.10;
+      const rulePay = Math.max(0, ceiling - ins - fuel);
+      const used = round2(Math.min(desired, rulePay));
+      const months = Math.max(0, Math.round(years * 12));
+      let loan = 0;
+      let price = 0;
+      let downCash = 0;
+      if (downPct < 100) {
+        loan = round2(loanFromPayment(used, rate, months));
+        price = round2(loan / (1 - downPct / 100));
+        downCash = round2(Math.max(0, price - loan));
+      }
+      const allIn = round2(used + ins + fuel);
+      const overIns = ins + fuel > ceiling + 0.009;
+      const bits = [];
+      if (downPct >= 100) bits.push('a 100% down payment is a cash purchase, so the payment cannot set a price');
+      else if (downPct < 20) bits.push('the down payment is under 20%');
+      if (years > 4) bits.push('the term is longer than 4 years');
+      if (overIns) bits.push('insurance and fuel are already above 10% of gross income');
+      let note;
+      if (desired > rulePay + 0.009) {
+        note = 'The 10% rule allows ' + money(round2(rulePay)) + ' for the loan payment after insurance and fuel. Your target of ' + money(desired) + ' is higher, so the purchase price uses ' + money(used) + '.';
+      } else {
+        note = 'The price uses your payment target of ' + money(desired) + '. The 10% rule would allow up to ' + money(round2(rulePay)) + ' after insurance and fuel.';
+      }
+      if (bits.length) note += ' This budget is outside 20/4/10 because ' + joinAnd(bits) + '.';
+      const guide = document.getElementById('guide');
+      document.getElementById('monthly').textContent = money(round2(monthly));
+      document.getElementById('used').textContent = money(used);
+      document.getElementById('loan').textContent = money(loan);
+      document.getElementById('downCash').textContent = money(downCash);
+      document.getElementById('price').textContent = money(price);
+      document.getElementById('allIn').textContent = money(allIn);
+      document.getElementById('share').textContent = monthly > 0 ? pct(allIn / monthly * 100, 1) : '—';
+      guide.classList.remove('pos', 'red');
+      guide.classList.add(bits.length ? 'red' : 'pos');
+      guide.textContent = bits.length ? 'Outside 20/4/10' : 'Within 20/4/10';
+      document.getElementById('note').textContent = note;
+    }
+    calc();
+  </script>
+</body>
+</html>

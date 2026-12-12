@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debt-to-Income Ratio Calculator (2026)</title>
+  <meta name="description" content="Calculate front-end and back-end debt-to-income ratios from monthly debt payments and gross income.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-weight: 600; background: white; }
+    .res-box { background: #f1f5f9; border-radius: 10px; padding: 20px; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #cbd5e1; }
+    .row:last-child { border-bottom: none; }
+    .val { font-size: 1.25rem; font-weight: 700; text-align: right; }
+    .green { color: var(--green); font-size: 1.5rem; }
+    .amber { color: #d97706; font-size: 1.5rem; }
+    .red { color: #ef4444; font-size: 1.5rem; }
+    .soft { font-size: 1rem; font-weight: 700; text-align: right; }
+    .seo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 30px; }
+    .seo h2 { font-size: 1.3rem; margin: 16px 0 8px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-bottom: 12px; }
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq details:first-of-type { border-top: none; padding-top: 0; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .side-links { font-size: 0.9rem; margin-top: 10px; }
+    .side-links a { color: var(--primary); text-decoration: none; display: block; margin-bottom: 8px; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main>
+      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="card">
+        <h1>Debt-to-Income Ratio Calculator</h1>
+        <p class="sub">Monthly debt payments compared with gross income before tax.</p>
+        <div class="group">
+          <label for="income">Gross Monthly Income ($)</label>
+          <input type="number" id="income" value="6000" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="housing">Housing Payment — Rent or Mortgage ($)</label>
+          <input type="number" id="housing" value="1800" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="auto">Auto Loan Payments ($)</label>
+          <input type="number" id="auto" value="350" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="cards">Credit Card Payments ($)</label>
+          <input type="number" id="cards" value="150" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="student">Student Loan Payments ($)</label>
+          <input type="number" id="student" value="200" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="other">Other Monthly Debt ($)</label>
+          <input type="number" id="other" value="0" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="res-box">
+          <div class="row"><span>Total Monthly Debt:</span><span class="val" id="debts">$2,500.00</span></div>
+          <div class="row"><span>Front-End DTI (Housing):</span><span class="val" id="front">30.0%</span></div>
+          <div class="row"><span>Back-End DTI (All Debts):</span><span class="val amber" id="back">41.7%</span></div>
+          <div class="row"><span>Back-End Reading:</span><span class="soft" id="band">36% to 43% — common upper band</span></div>
+        </div>
+      </div>
+      <div class="seo">
+        <h2>How Debt-to-Income Ratio Is Calculated</h2>
+        <p>Debt-to-income ratio, or DTI, compares the debt payments you already make with income earned before taxes. Lenders use it as a quick read on whether another payment fits. This page adds the monthly debts you enter and divides by gross monthly income. It shows two ratios, because housing alone and all debts answer different questions.</p>
+        <p>Front-end DTI uses only the housing line, whether that is rent or a mortgage. The formula is housing payment ÷ gross monthly income × 100. Back-end DTI uses every debt line: housing, auto, credit cards, student loans, and anything else you type. The formula is total monthly debt payments ÷ gross monthly income × 100. Gross income means pay before income tax and payroll withholdings. Using take-home pay would make the ratio look higher and would not match the figure most lenders quote.</p>
+        <p>The sample is $6,000 of gross monthly income, $1,800 housing, $350 auto, $150 on cards, and $200 in student loans. Debts total $2,500. Front-end DTI is 30.0%. Back-end DTI is 41.7%. Many mortgage guidelines treat a back-end ratio of 36% or below as comfortable and the band from just over 36% through 43% as a common upper range. Above 43%, approval is harder at many lenders. Those bands are planning context, not a promise of a yes. Credit score, down payment, and loan type still matter.</p>
+        <p>If income is zero, the ratio is undefined and the page shows a dash instead of dividing by zero. Leave out a payment and you will understate DTI, so include every required monthly debt, including one that is about to leave deferment. Do not add groceries, utilities, or a phone bill. Those are living costs, not debt service, unless a lender worksheet says otherwise. Price a new loan with the <a href="loan-payment.html">loan payment calculator</a> or the <a href="mortgage-payment.html">mortgage calculator</a>, then add that payment here to see how the ratio moves.</p>
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>What is the difference between front-end and back-end DTI?</summary>
+            <p>Front-end DTI is the housing payment divided by gross monthly income. Back-end DTI divides all monthly debt payments, including housing, by that same income. Lenders usually watch the back-end number.</p>
+          </details>
+          <details>
+            <summary>Should I use gross income or take-home pay?</summary>
+            <p>Use gross income, before taxes. That is the denominator in the standard DTI formula. Take-home pay is useful for a personal budget, but it is a different ratio.</p>
+          </details>
+          <details>
+            <summary>Is 41.7% too high?</summary>
+            <p>It sits in the band many lenders treat as an upper range rather than a comfortable one. Guidelines differ by loan program. This reading is a planning aid, not an approval decision.</p>
+          </details>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="card">
+        <h3>Related Calculators</h3>
+        <div class="side-links">
+          <a href="loan-payment.html">Loan Payment Calculator</a>
+          <a href="credit-card-payoff.html">Credit Card Payoff Calculator</a>
+          <a href="mortgage-payment.html">Mortgage Payment Calculator</a>
+          <a href="rent-vs-buy.html">Rent vs Buy Calculator</a>
+          <a href="compound-interest.html">Compound Interest Calculator</a>
+          <a href="index.html?cat=debt">All Debt &amp; Money tools</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    function money(n) {
+      return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function field(id) {
+      return Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+    }
+    function pct(n) {
+      return n.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+    }
+    function calc() {
+      const income = field('income');
+      const housing = field('housing');
+      const debts = housing + field('auto') + field('cards') + field('student') + field('other');
+      const backEl = document.getElementById('back');
+      document.getElementById('debts').textContent = money(debts);
+      if (income <= 0) {
+        document.getElementById('front').textContent = '—';
+        backEl.textContent = '—';
+        backEl.className = 'val';
+        document.getElementById('band').textContent = 'Add gross income';
+        return;
+      }
+      const front = housing / income * 100;
+      const back = debts / income * 100;
+      document.getElementById('front').textContent = pct(front);
+      backEl.textContent = pct(back);
+      if (back <= 36) {
+        backEl.className = 'val green';
+        document.getElementById('band').textContent = '36% or below — often comfortable';
+      } else if (back <= 43) {
+        backEl.className = 'val amber';
+        document.getElementById('band').textContent = '36% to 43% — common upper band';
+      } else {
+        backEl.className = 'val red';
+        document.getElementById('band').textContent = 'Above 43% — stretched for many lenders';
+      }
+    }
+    calc();
+  </script>
+</body>
+</html>

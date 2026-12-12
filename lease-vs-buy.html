@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Lease vs Buy Calculator (2026)</title>
+  <meta name="description" content="Compare the total cost of leasing a car with buying it on a loan, including resale equity at the end of the lease.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .section-label { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--primary); margin: 4px 0 14px; }
+    .group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-weight: 600; background: white; }
+    .res-box { background: #f1f5f9; border-radius: 10px; padding: 20px; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #cbd5e1; }
+    .row:last-child { border-bottom: none; }
+    .val { font-size: 1.25rem; font-weight: 700; text-align: right; }
+    .green { color: var(--green); font-size: 1.5rem; }
+    .red { color: #ef4444; }
+    .pos { color: var(--green); }
+    .seo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 30px; }
+    .seo h2 { font-size: 1.3rem; margin: 16px 0 8px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-bottom: 12px; }
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq details:first-of-type { border-top: none; padding-top: 0; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .side-links { font-size: 0.9rem; margin-top: 10px; }
+    .side-links a { color: var(--primary); text-decoration: none; display: block; margin-bottom: 8px; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main>
+      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="card">
+        <h1>Car Lease vs Buy Calculator</h1>
+        <p class="sub">Total cost of leasing versus buying, compared over the lease term and after resale equity.</p>
+        <p class="section-label">Leasing</p>
+        <div class="group">
+          <label for="due">Cash Due at Signing ($)</label>
+          <input type="number" id="due" value="2000" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="leasePay">Monthly Lease Payment ($)</label>
+          <input type="number" id="leasePay" value="379" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="leaseMo">Lease Length (months)</label>
+          <input type="number" id="leaseMo" value="36" min="0" step="1" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="disp">Disposition Fee ($)</label>
+          <input type="number" id="disp" value="395" min="0" step="0.01" oninput="calc()">
+        </div>
+        <p class="section-label">Buying</p>
+        <div class="group">
+          <label for="price">Vehicle Price ($)</label>
+          <input type="number" id="price" value="32000" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="down">Down Payment ($)</label>
+          <input type="number" id="down" value="3500" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="rate">Annual Interest Rate (%)</label>
+          <input type="number" id="rate" value="6.5" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="loanMo">Loan Term (months)</label>
+          <input type="number" id="loanMo" value="60" min="0" step="1" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="resale">Expected Resale at End of Lease ($)</label>
+          <input type="number" id="resale" value="19000" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="res-box">
+          <div class="row"><span>Total Lease Cost:</span><span class="val" id="leaseCost">$16,039.00</span></div>
+          <div class="row"><span>Buy Payment:</span><span class="val" id="buyPay">$557.64</span></div>
+          <div class="row"><span>Cash Paid to Buy:</span><span class="val" id="cash">$23,575.04</span></div>
+          <div class="row"><span>Remaining Balance:</span><span class="val" id="bal">$12,518.12</span></div>
+          <div class="row"><span>Equity at Resale:</span><span class="val pos" id="equity">$6,481.88</span></div>
+          <div class="row"><span>Net Cost to Buy:</span><span class="val" id="buyCost">$17,093.16</span></div>
+          <div class="row"><span>Lower Cost:</span><span class="val green" id="winner">Lease by $1,054.16</span></div>
+        </div>
+      </div>
+      <div class="seo">
+        <h2>How Lease and Buy Costs Are Compared</h2>
+        <p>A smaller lease payment is not automatically the cheaper way to drive the car. Leasing and buying hand over cash on different schedules, and only the buyer still holds the car at the end. This page totals each path across the lease term, then subtracts the equity a buyer would have if the car were sold. The lower net cost is the less expensive choice for that window.</p>
+        <p>Lease cost is cash due at signing, plus the monthly payment times the number of months, plus a disposition fee. Nothing comes off for resale, because the car goes back. On the buy side the loan is the price minus the down payment. Principal and interest use the rate and the loan term you enter, which may run longer than the lease. Cash paid during the comparison is the down payment plus that payment for each month inside the lease, stopping early if the loan would already be finished. The balance still owed comes out of the resale value you expect when the lease would end. That gap is equity. Net cost to buy is cash paid minus equity. If the car is worth less than the balance, equity is negative and buying costs more.</p>
+        <p>In the sample, $2,000 due at signing, $379 a month for 36 months, and a $395 disposition fee total $16,039. Buying is a $32,000 car, $3,500 down, 6.5% interest, and a 60-month loan, judged over those 36 months with a $19,000 resale value. The payment is $557.64. Cash paid is $23,575.04, the remaining balance is $12,518.12, and equity is $6,481.88. Net cost to buy is $17,093.16, so leasing costs $1,054.16 less. A higher resale value can reverse the result. Figures update as you type.</p>
+        <p>Sales tax, registration, insurance, maintenance, and excess-mileage fees are excluded. Put in a resale price you could actually get. The <a href="car-loan.html">car loan calculator</a> prices a purchase on its own, and the <a href="fuel-cost.html">fuel cost calculator</a> prices the miles either choice will drive.</p>
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>Why can the higher monthly payment still cost less?</summary>
+            <p>The buyer keeps equity. If the resale value is high enough, that equity offsets the extra cash paid along the way.</p>
+          </details>
+          <details>
+            <summary>What if the loan ends before the lease term?</summary>
+            <p>Payments stop when the loan is paid off. The resale value should still be what you expect at the end of the lease, which is the comparison window.</p>
+          </details>
+          <details>
+            <summary>Should I enter the sticker price as the resale value?</summary>
+            <p>No. Use a price you could sell the car for when the lease would end. An optimistic retail number makes buying look cheaper than a real sale.</p>
+          </details>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="card">
+        <h3>Related Calculators</h3>
+        <div class="side-links">
+          <a href="car-loan.html">Car Loan Payment Calculator</a>
+          <a href="car-affordability.html">Car Affordability Calculator</a>
+          <a href="fuel-cost.html">Fuel &amp; Commute Cost Calculator</a>
+          <a href="loan-payment.html">Loan Payment Calculator</a>
+          <a href="debt-to-income.html">Debt-to-Income Ratio Calculator</a>
+          <a href="index.html?cat=auto">All Auto tools</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    function money(n) {
+      const sign = n < 0 ? '-' : '';
+      return sign + '$' + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function round2(n) {
+      return Math.round(n * 100) / 100;
+    }
+    function field(id) {
+      return Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+    }
+    function payment(principal, annualRate, months) {
+      if (principal <= 0 || months <= 0) return 0;
+      const r = annualRate / 100 / 12;
+      if (r === 0) return principal / months;
+      const pow = Math.pow(1 + r, months);
+      return principal * r * pow / (pow - 1);
+    }
+    function balanceAfter(principal, annualRate, totalMonths, paidMonths) {
+      if (principal <= 0) return 0;
+      if (totalMonths <= 0) return principal;
+      const k = Math.min(Math.max(paidMonths, 0), totalMonths);
+      const r = annualRate / 100 / 12;
+      if (r === 0) return Math.max(0, principal * (1 - k / totalMonths));
+      const powN = Math.pow(1 + r, totalMonths);
+      const powK = Math.pow(1 + r, k);
+      return principal * (powN - powK) / (powN - 1);
+    }
+    function calc() {
+      const leaseMonths = Math.max(0, Math.round(field('leaseMo')));
+      const loanMonths = Math.max(0, Math.round(field('loanMo')));
+      const leaseCost = round2(field('due') + field('leasePay') * leaseMonths + field('disp'));
+      const price = field('price');
+      const down = field('down');
+      const rate = field('rate');
+      const loan = round2(Math.max(0, price - down));
+      const pay = round2(payment(loan, rate, loanMonths));
+      const paidN = Math.min(leaseMonths, loanMonths);
+      const cash = round2(Math.min(down, price) + pay * paidN);
+      const bal = round2(balanceAfter(loan, rate, loanMonths, paidN));
+      const equity = round2(field('resale') - bal);
+      const buyCost = round2(cash - equity);
+      const diff = round2(leaseCost - buyCost);
+      const equityEl = document.getElementById('equity');
+      const winnerEl = document.getElementById('winner');
+      document.getElementById('leaseCost').textContent = money(leaseCost);
+      document.getElementById('buyPay').textContent = money(pay);
+      document.getElementById('cash').textContent = money(cash);
+      document.getElementById('bal').textContent = money(bal);
+      equityEl.textContent = money(equity);
+      equityEl.classList.remove('pos', 'red');
+      equityEl.classList.add(equity >= 0 ? 'pos' : 'red');
+      document.getElementById('buyCost').textContent = money(buyCost);
+      winnerEl.classList.remove('green');
+      if (Math.abs(diff) < 0.005) {
+        winnerEl.textContent = 'Same cost';
+      } else if (diff < 0) {
+        winnerEl.textContent = 'Lease by ' + money(Math.abs(diff));
+        winnerEl.classList.add('green');
+      } else {
+        winnerEl.textContent = 'Buy by ' + money(diff);
+        winnerEl.classList.add('green');
+      }
+    }
+    calc();
+  </script>
+</body>
+</html>

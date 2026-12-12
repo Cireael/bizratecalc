@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etsy Seller Fees Calculator (2026)</title>
+  <meta name="description" content="Calculate Etsy listing, transaction, and payment processing fees on a single sale.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-weight: 600; background: white; }
+    .res-box { background: #f1f5f9; border-radius: 10px; padding: 20px; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #cbd5e1; }
+    .row:last-child { border-bottom: none; }
+    .val { font-size: 1.25rem; font-weight: 700; }
+    .green { color: var(--green); font-size: 1.5rem; }
+    .red { color: #ef4444; }
+    .seo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 30px; }
+    .seo h2 { font-size: 1.3rem; margin: 16px 0 8px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-bottom: 12px; }
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq details:first-of-type { border-top: none; padding-top: 0; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .side-links { font-size: 0.9rem; margin-top: 10px; }
+    .side-links a { color: var(--primary); text-decoration: none; display: block; margin-bottom: 8px; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main>
+      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="card">
+        <h1>Etsy Seller Fees Calculator</h1>
+        <p class="sub">Break down listing, transaction, and payment fees on one Etsy sale.</p>
+        <div class="group">
+          <label for="item">Item Price ($)</label>
+          <input type="number" id="item" value="40" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="ship">Shipping Charged to Buyer ($)</label>
+          <input type="number" id="ship" value="5" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="listing">Listing Fee ($)</label>
+          <input type="number" id="listing" value="0.20" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="txn">Transaction Fee (%)</label>
+          <input type="number" id="txn" value="6.5" min="0" max="100" step="0.1" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="payPct">Payment Processing (%)</label>
+          <input type="number" id="payPct" value="3" min="0" max="100" step="0.1" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="payFlat">Payment Processing Flat Fee ($)</label>
+          <input type="number" id="payFlat" value="0.25" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="res-box">
+          <div class="row"><span>Order Total (item + shipping):</span><span class="val" id="order">$45.00</span></div>
+          <div class="row"><span>Listing Fee:</span><span class="val red" id="listFee">$0.20</span></div>
+          <div class="row"><span>Transaction Fee (6.5%):</span><span class="val red" id="txnFee">$2.93</span></div>
+          <div class="row"><span>Payment Processing:</span><span class="val red" id="payFee">$1.60</span></div>
+          <div class="row"><span>Total Etsy Fees:</span><span class="val red" id="totalFee">$4.73</span></div>
+          <div class="row"><span>You Keep (before product cost):</span><span class="val green" id="net">$40.27</span></div>
+        </div>
+      </div>
+      <div class="seo">
+        <h2>Etsy Fees on a Single Sale, Explained</h2>
+        <p>Etsy pricing looks simple until you add the layers. Sellers typically pay $0.20 each time a listing is published or renewed, a 6.5% transaction fee on the sale (often including shipping the buyer pays), and a payment processing fee such as 3% + $0.25 in the United States. Offsite ads, currency conversion, and regulatory programs can add more, but the core three fees already reshape margin on handmade and vintage goods.</p>
+        <p>This calculator puts those pieces on one screen. Enter item price and shipping charged, keep or adjust the listing fee, transaction percentage, and processing rates, then read each line plus the total cut and the amount left before materials and labor. That leftover is not profit—it still has to cover cost of goods, packing, and your time—but it is the right starting point for pricing a listing.</p>
+        <p>Low-priced items feel listing fees more heavily because twenty cents is a larger share of a $8 print than a $80 bag. High shipping charges raise transaction and processing fees when those fees apply to the full order total. Model both scenarios before you promise free shipping or discount a bestseller. Cross-check with a profit margin calculator once you know product cost, and with Shopify or Amazon tools if you sell the same SKU elsewhere.</p>
+        <p>Fee schedules change by country and over time. Confirm current Etsy seller fees for your shop location, then update the percentage and flat fields here so your quotes stay honest.</p>
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>Is the 6.5% fee charged on shipping too?</summary>
+            <p>Often yes—transaction fees commonly apply to the order total including shipping the buyer pays. This tool uses item + shipping as the transaction base.</p>
+          </details>
+          <details>
+            <summary>When is the $0.20 listing fee charged?</summary>
+            <p>When you publish or renew a listing. Include it per sale if you expect one sale per listing cycle, or spread it across expected sales mentally.</p>
+          </details>
+          <details>
+            <summary>Does this include Offsite Ads?</summary>
+            <p>No. If Offsite Ads apply, add that percentage on top of these core fees when you plan paid traffic sales.</p>
+          </details>
+          <details>
+            <summary>Why is my deposit different from “You Keep”?</summary>
+            <p>Etsy may hold reserves, deduct prior fees, or apply tax collection. Use this as a fee estimate, then reconcile with your Payment account.</p>
+          </details>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="card">
+        <h3>Related Calculators</h3>
+        <div class="side-links">
+          <a href="profit-margin.html">Profit Margin &amp; Markup Calculator</a>
+          <a href="shopify-fee.html">Shopify Fee Calculator</a>
+          <a href="amazon-fba-margin.html">Amazon FBA Margin Calculator</a>
+          <a href="paypal-calc.html">PayPal &amp; Stripe Fee Calculator</a>
+          <a href="index.html?cat=ecommerce">All E-Commerce tools</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    function money(n) {
+      return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function calc() {
+      const item = Math.max(0, parseFloat(document.getElementById('item').value) || 0);
+      const ship = Math.max(0, parseFloat(document.getElementById('ship').value) || 0);
+      const listing = Math.max(0, parseFloat(document.getElementById('listing').value) || 0);
+      const txnPct = Math.max(0, parseFloat(document.getElementById('txn').value) || 0) / 100;
+      const payPct = Math.max(0, parseFloat(document.getElementById('payPct').value) || 0) / 100;
+      const payFlat = Math.max(0, parseFloat(document.getElementById('payFlat').value) || 0);
+      const order = item + ship;
+      const txnFee = order * txnPct;
+      const payFee = order > 0 ? order * payPct + payFlat : 0;
+      const totalFee = listing + txnFee + payFee;
+      const net = order - totalFee;
+      document.getElementById('order').innerText = money(order);
+      document.getElementById('listFee').innerText = money(listing);
+      document.getElementById('txnFee').innerText = money(txnFee);
+      document.getElementById('payFee').innerText = money(payFee);
+      document.getElementById('totalFee').innerText = money(totalFee);
+      const netEl = document.getElementById('net');
+      netEl.innerText = money(net);
+      netEl.className = 'val ' + (net >= 0 ? 'green' : 'red');
+    }
+    calc();
+  </script>
+</body>
+</html>

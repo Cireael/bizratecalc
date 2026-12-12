@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cap Rate Calculator (2026)</title>
+  <meta name="description" content="Calculate a property cap rate from net operating income and value. Mortgage payments are excluded from NOI.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-weight: 600; background: white; }
+    .res-box { background: #f1f5f9; border-radius: 10px; padding: 20px; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #cbd5e1; }
+    .row:last-child { border-bottom: none; }
+    .val { font-size: 1.25rem; font-weight: 700; text-align: right; }
+    .green { color: var(--green); font-size: 1.5rem; }
+    .red { color: #ef4444; }
+    .neg { color: #ef4444; font-size: 1.5rem; }
+    .seo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 30px; }
+    .seo h2 { font-size: 1.3rem; margin: 16px 0 8px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-bottom: 12px; }
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq details:first-of-type { border-top: none; padding-top: 0; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .side-links { font-size: 0.9rem; margin-top: 10px; }
+    .side-links a { color: var(--primary); text-decoration: none; display: block; margin-bottom: 8px; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main>
+      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="card">
+        <h1>Cap Rate Calculator</h1>
+        <p class="sub">Capitalization rate from net operating income and the property value. The mortgage is not included.</p>
+        <div class="group">
+          <label for="value">Property Value ($)</label>
+          <input type="number" id="value" value="420000" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="income">Annual Gross Rental Income ($)</label>
+          <input type="number" id="income" value="33600" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="expenses">Annual Operating Expenses, including vacancy ($)</label>
+          <input type="number" id="expenses" value="11200" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="res-box">
+          <div class="row"><span>Gross Annual Income:</span><span class="val" id="gross">$33,600.00</span></div>
+          <div class="row"><span>Operating Expenses:</span><span class="val" id="opex">$11,200.00</span></div>
+          <div class="row"><span>Net Operating Income:</span><span class="val" id="noi">$22,400.00</span></div>
+          <div class="row"><span>Cap Rate:</span><span class="val green" id="cap">5.33%</span></div>
+          <div class="row"><span>Monthly NOI:</span><span class="val" id="monthly">$1,866.67</span></div>
+          <div class="row"><span>Expense Ratio:</span><span class="val" id="ratio">33.33%</span></div>
+        </div>
+      </div>
+      <div class="seo">
+        <h2>How Cap Rate Is Calculated</h2>
+        <p>Cap rate compares buildings before anyone's mortgage is attached. It asks how much net income a property produces in a year relative to what it costs. The formula is cap rate = net operating income ÷ property value. This page subtracts the operating expenses you enter from gross income, divides by the value, and shows the rate as a percent.</p>
+        <p>Net operating income is rent left after the costs of running the property: property tax, insurance, repairs, utilities the owner pays, management, and a vacancy allowance if you fold lost rent into expenses. The loan payment does not belong there. Capital projects, such as a new roof, and income tax on the profit stay out as well. Two buyers can borrow on different terms and still share one cap rate on the same building. Cash left after the mortgage is a different measure, and it belongs on the rental ROI calculator.</p>
+        <p>The sample property is worth $420,000. Gross income is $33,600 a year and operating expenses are $11,200. Net operating income is $22,400, or $1,866.67 a month. Divided by the value, the cap rate is 5.33%. Expenses are 33.33% of gross income. A higher price on the same income lowers the cap rate. A lower price, or higher income without a matching rise in expenses, raises it. If the value is zero, the rate is left blank, because there is nothing to divide by. Expenses above income produce a negative rate.</p>
+        <p>Cap rate is one year, not a forecast of rent growth, appreciation, or loan paydown. A 5% cap rate in a strong market is not automatically worse than 8% on a building with shaky occupancy. Use the rate to test a price, then run that price through a down payment and an interest rate. The <a href="rental-roi.html">rental ROI calculator</a> shows whether any cash remains after the mortgage.</p>
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>Why is the mortgage left out?</summary>
+            <p>Cap rate is meant to compare the property, not the loan. Two buyers with different rates should still see the same cap rate.</p>
+          </details>
+          <details>
+            <summary>Where does vacancy go?</summary>
+            <p>Include lost rent in operating expenses, or reduce gross income before you enter it. Doing both counts the loss twice and pushes the cap rate too low.</p>
+          </details>
+          <details>
+            <summary>Is a higher cap rate always the better buy?</summary>
+            <p>It means more income per dollar of price. It can also mean more vacancy, older systems, or a weaker location. Read the expenses before you treat a high rate as a bargain.</p>
+          </details>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="card">
+        <h3>Related Calculators</h3>
+        <div class="side-links">
+          <a href="rental-roi.html">Rental Property ROI Calculator</a>
+          <a href="mortgage-payment.html">Mortgage Payment Calculator</a>
+          <a href="rent-vs-buy.html">Rent vs Buy Calculator</a>
+          <a href="loan-payment.html">Loan Payment Calculator</a>
+          <a href="debt-to-income.html">Debt-to-Income Ratio Calculator</a>
+          <a href="index.html?cat=realestate">All Real Estate tools</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    function money(n) {
+      const sign = n < 0 ? '-' : '';
+      return sign + '$' + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function pct(n, digits) {
+      return n.toLocaleString(undefined, { minimumFractionDigits: digits, maximumFractionDigits: digits }) + '%';
+    }
+    function round2(n) {
+      return Math.round(n * 100) / 100;
+    }
+    function field(id) {
+      return Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+    }
+    function calc() {
+      const value = field('value');
+      const income = field('income');
+      const expenses = field('expenses');
+      const noi = round2(income - expenses);
+      const capEl = document.getElementById('cap');
+      const noiEl = document.getElementById('noi');
+      document.getElementById('gross').textContent = money(income);
+      document.getElementById('opex').textContent = money(expenses);
+      noiEl.textContent = money(noi);
+      noiEl.classList.remove('red');
+      if (noi < 0) noiEl.classList.add('red');
+      capEl.classList.remove('green', 'neg');
+      if (value > 0) {
+        const cap = noi / value * 100;
+        capEl.textContent = pct(cap, 2);
+        capEl.classList.add(cap >= 0 ? 'green' : 'neg');
+      } else {
+        capEl.textContent = '—';
+      }
+      document.getElementById('monthly').textContent = money(round2(noi / 12));
+      document.getElementById('ratio').textContent = income > 0 ? pct(expenses / income * 100, 2) : '—';
+    }
+    calc();
+  </script>
+</body>
+</html>

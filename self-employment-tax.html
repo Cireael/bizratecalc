@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self-Employment Tax Set-Aside Calculator (2026)</title>
+  <meta name="description" content="Estimate how much to set aside from each freelance payment for self-employment tax and income tax.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-weight: 600; background: white; }
+    .res-box { background: #f1f5f9; border-radius: 10px; padding: 20px; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #cbd5e1; }
+    .row:last-child { border-bottom: none; }
+    .val { font-size: 1.25rem; font-weight: 700; }
+    .green { color: var(--green); font-size: 1.5rem; }
+    .red { color: #ef4444; }
+    .seo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 30px; }
+    .seo h2 { font-size: 1.3rem; margin: 16px 0 8px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-bottom: 12px; }
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq details:first-of-type { border-top: none; padding-top: 0; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .side-links { font-size: 0.9rem; margin-top: 10px; }
+    .side-links a { color: var(--primary); text-decoration: none; display: block; margin-bottom: 8px; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main>
+      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="card">
+        <h1>Self-Employment Tax Set-Aside Calculator</h1>
+        <p class="sub">See how much of each freelance payment to reserve for SE tax and income tax.</p>
+        <div class="group">
+          <label for="payment">Payment Received ($)</label>
+          <input type="number" id="payment" value="1000" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="se">Self-Employment Tax Rate (%)</label>
+          <input type="number" id="se" value="15.3" min="0" max="100" step="0.1" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="income">Estimated Income Tax Rate (%)</label>
+          <input type="number" id="income" value="22" min="0" max="100" step="0.1" oninput="calc()">
+        </div>
+        <div class="res-box">
+          <div class="row"><span>SE Tax Base (92.35%):</span><span class="val" id="base">$923.50</span></div>
+          <div class="row"><span>Self-Employment Tax:</span><span class="val red" id="seTax">$141.30</span></div>
+          <div class="row"><span>Income Tax Set-Aside:</span><span class="val red" id="incTax">$220.00</span></div>
+          <div class="row"><span>Total to Set Aside:</span><span class="val red" id="total">$361.30</span></div>
+          <div class="row"><span>Effective Rate:</span><span class="val" id="eff">36.1%</span></div>
+          <div class="row"><span>Safe to Spend:</span><span class="val green" id="safe">$638.70</span></div>
+        </div>
+      </div>
+      <div class="seo">
+        <h2>Why Freelancers Should Set Aside Tax From Every Payment</h2>
+        <p>Unlike a paycheck with automatic withholding, freelance deposits look like full income. Spending the whole transfer is the fastest way to face a painful quarterly estimate or year-end bill. A set-aside habit treats tax as a first expense: when money arrives, a planned percentage moves into a separate savings account before rent, tools, or lifestyle spending.</p>
+        <p>In the United States, self-employment tax covers Social Security and Medicare and is commonly planned around 15.3% on net earnings. Many freelancers also apply that rate to 92.35% of net profit, which this calculator mirrors for a practical per-payment estimate. On top of SE tax, you still owe income tax at your marginal bracket. Combining both rates into one reserve percentage turns a vague fear of April into a clear dollar amount you can transfer the same day a client pays.</p>
+        <p>Your true obligation depends on deductions, filing status, state tax, and whether you already paid estimated tax. Use this tool as a buffer, not a substitute for a CPA. If your bracket is uncertain, err high for a few months, then dial the income-tax rate down once you see a projection. Pair the set-aside with a freelance hourly rate calculator so your prices already assume tax, and with processor or marketplace fee tools so the “payment received” figure is the amount that actually hit your account.</p>
+        <p>Consistency beats precision early on. Moving 30–40% of each deposit into a tax vault covers many solo operators and builds the cash for quarterly payments. Review the rates each year when brackets or SE rules change, and after any big jump in income that could push you into a higher federal or state bracket.</p>
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>Why use 92.35% of the payment for SE tax?</summary>
+            <p>U.S. self-employment tax is generally figured on 92.35% of net earnings. Applying that factor here keeps the estimate closer to common Schedule SE math.</p>
+          </details>
+          <details>
+            <summary>Is 15.3% always the right SE rate?</summary>
+            <p>It is the usual combined Social Security and Medicare planning rate for many freelancers, but wage bases, additional Medicare tax, and local rules can change your number.</p>
+          </details>
+          <details>
+            <summary>Should I set aside tax before or after PayPal fees?</summary>
+            <p>Use the amount that actually landed after processor or marketplace fees. Tax is owed on profit, and over-reserving on gross client invoices can overstate the need.</p>
+          </details>
+          <details>
+            <summary>Does this replace quarterly estimated taxes?</summary>
+            <p>No. It helps you accumulate cash for those payments. Confirm due dates and amounts with IRS guidance or a tax professional.</p>
+          </details>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="card">
+        <h3>Related Calculators</h3>
+        <div class="side-links">
+          <a href="freelance-rate.html">Freelance Hourly Rate Calculator</a>
+          <a href="paypal-calc.html">PayPal &amp; Stripe Fee Calculator</a>
+          <a href="upwork-fee.html">Upwork &amp; Fiverr Fee Calculator</a>
+          <a href="profit-margin.html">Profit Margin &amp; Markup Calculator</a>
+          <a href="index.html?cat=freelance">All Freelance tools</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    function money(n) {
+      return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function calc() {
+      const payment = Math.max(0, parseFloat(document.getElementById('payment').value) || 0);
+      const seRate = Math.max(0, parseFloat(document.getElementById('se').value) || 0) / 100;
+      const incRate = Math.max(0, parseFloat(document.getElementById('income').value) || 0) / 100;
+      const base = payment * 0.9235;
+      const seTax = base * seRate;
+      const incTax = payment * incRate;
+      const total = seTax + incTax;
+      const safe = Math.max(0, payment - total);
+      const eff = payment > 0 ? (total / payment) * 100 : 0;
+      document.getElementById('base').innerText = money(base);
+      document.getElementById('seTax').innerText = money(seTax);
+      document.getElementById('incTax').innerText = money(incTax);
+      document.getElementById('total').innerText = money(total);
+      document.getElementById('eff').innerText = eff.toFixed(1) + '%';
+      document.getElementById('safe').innerText = money(safe);
+    }
+    calc();
+  </script>
+</body>
+</html>

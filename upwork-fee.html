@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upwork & Fiverr Fee Calculator (2026)</title>
+  <meta name="description" content="Calculate Upwork 10% and Fiverr 20% marketplace fees in receive or invoice modes.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; background: var(--bg); padding: 6px; border-radius: 8px; }
+    .tab { flex: 1; padding: 10px; border: none; background: transparent; border-radius: 6px; cursor: pointer; font-weight: 600; color: var(--muted); }
+    .tab.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-weight: 600; background: white; }
+    .res-box { background: #f1f5f9; border-radius: 10px; padding: 20px; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #cbd5e1; }
+    .row:last-child { border-bottom: none; }
+    .val { font-size: 1.25rem; font-weight: 700; }
+    .green { color: var(--green); font-size: 1.5rem; }
+    .red { color: #ef4444; }
+    .seo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 30px; }
+    .seo h2 { font-size: 1.3rem; margin: 16px 0 8px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-bottom: 12px; }
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq details:first-of-type { border-top: none; padding-top: 0; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .side-links { font-size: 0.9rem; margin-top: 10px; }
+    .side-links a { color: var(--primary); text-decoration: none; display: block; margin-bottom: 8px; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main>
+      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="card">
+        <h1>Upwork &amp; Fiverr Fee Calculator</h1>
+        <p class="sub">See marketplace commissions for Upwork (10%) and Fiverr (20%).</p>
+        <div class="tabs">
+          <button class="tab active" onclick="setMode('receive', this)">If I receive an amount</button>
+          <button class="tab" onclick="setMode('ask', this)">If I want a specific net</button>
+        </div>
+        <div class="group">
+          <label id="lbl">Contract / Order Amount ($)</label>
+          <input type="number" id="amt" value="500" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="plat">Marketplace</label>
+          <select id="plat" onchange="calc()">
+            <option value="0.10">Upwork (10% service fee)</option>
+            <option value="0.20">Fiverr (20% service fee)</option>
+          </select>
+        </div>
+        <div class="res-box">
+          <div class="row"><span>Platform Fee:</span><span class="val red" id="fee">$50.00</span></div>
+          <div class="row"><span>Fee Rate:</span><span class="val" id="rate">10%</span></div>
+          <div class="row"><span id="rlbl">You Will Receive:</span><span class="val green" id="res">$450.00</span></div>
+        </div>
+      </div>
+      <div class="seo">
+        <h2>Understanding Upwork and Fiverr Fees Before You Quote</h2>
+        <p>Marketplace fees are easy to underestimate when you are focused on winning the job. Upwork’s common service fee of 10% and Fiverr’s typical 20% cut both reduce what lands in your account before payment processing or taxes. If you treat the client’s budget as your take-home pay, you silently discount your rate by the platform’s share.</p>
+        <p>There are two useful ways to run the numbers. First, start from the contract or order total and subtract the fee to learn your net. That answers “How much do I keep if the client pays $500?” Second, reverse the math: decide the net you need, then compute the larger amount the client must approve so that after the commission you still hit your target. Both modes live in this calculator so you can switch while pricing a proposal.</p>
+        <p>Fee structure also changes how you compare platforms. A Fiverr gig priced at the same sticker amount as an Upwork contract leaves less cash after a 20% fee. That does not mean Fiverr is always worse—discovery, productized packages, and repeat buyers can still win—but your hourly economics must reflect the higher cut. Likewise, Upwork’s lower percentage still compounds across a long engagement, so even a 10% fee deserves a line in your rate model.</p>
+        <p>Build fees into the rate you advertise, not as an afterthought. If your freelancing floor is $100/hour off-platform, a 10% marketplace fee implies roughly $111 before the cut, and a 20% fee implies $125. Combine this tool with a freelance hourly rate calculator and a payment-processor fee tool so taxes, software costs, and payout rails are all priced before you hit send on a proposal.</p>
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>Is Upwork always 10% and Fiverr always 20%?</summary>
+            <p>Those are the simplified rates used here for quick planning. Actual fees can vary by program, promotions, or account history, so confirm the current rate on the platform before signing.</p>
+          </details>
+          <details>
+            <summary>Does this include PayPal or Stripe payout fees?</summary>
+            <p>No. This page isolates marketplace commissions. Use the PayPal &amp; Stripe calculator for processor fees on top of the net you receive.</p>
+          </details>
+          <details>
+            <summary>Which mode should I use when writing a proposal?</summary>
+            <p>Use “specific net” when you know the take-home number you need. Use “receive” when the client already set a fixed budget.</p>
+          </details>
+          <details>
+            <summary>Should I raise my public rate to cover fees?</summary>
+            <p>Yes. Publish a rate that assumes the platform cut so you are not absorbing the commission as a silent discount.</p>
+          </details>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="card">
+        <h3>Related Calculators</h3>
+        <div class="side-links">
+          <a href="freelance-rate.html">Freelance Hourly Rate Calculator</a>
+          <a href="self-employment-tax.html">Self-Employment Tax Set-Aside</a>
+          <a href="paypal-calc.html">PayPal &amp; Stripe Fee Calculator</a>
+          <a href="etsy-fees.html">Etsy Seller Fees Calculator</a>
+          <a href="shopify-fee.html">Shopify Fee Calculator</a>
+          <a href="index.html?cat=freelance">All Freelance tools</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    let mode = 'receive';
+    function money(n) {
+      return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function setMode(m, el) {
+      mode = m;
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('lbl').innerText = m === 'receive' ? 'Contract / Order Amount ($)' : 'Desired Net Amount ($)';
+      document.getElementById('rlbl').innerText = m === 'receive' ? 'You Will Receive:' : 'Amount to Quote Client:';
+      calc();
+    }
+    function calc() {
+      const a = Math.max(0, parseFloat(document.getElementById('amt').value) || 0);
+      const r = parseFloat(document.getElementById('plat').value);
+      let fee = 0, out = 0;
+      if (a > 0) {
+        if (mode === 'receive') { fee = a * r; out = a - fee; }
+        else { out = a / (1 - r); fee = out - a; }
+      }
+      document.getElementById('fee').innerText = money(fee);
+      document.getElementById('rate').innerText = (r * 100).toFixed(0) + '%';
+      document.getElementById('res').innerText = money(out);
+    }
+    calc();
+  </script>
+</body>
+</html>

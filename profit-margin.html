@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profit Margin & Markup Calculator (2026)</title>
+  <meta name="description" content="Calculate profit margin, markup, and break-even selling price from cost and price.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-weight: 600; background: white; }
+    .res-box { background: #f1f5f9; border-radius: 10px; padding: 20px; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #cbd5e1; }
+    .row:last-child { border-bottom: none; }
+    .val { font-size: 1.25rem; font-weight: 700; }
+    .green { color: var(--green); font-size: 1.5rem; }
+    .red { color: #ef4444; }
+    .seo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 30px; }
+    .seo h2 { font-size: 1.3rem; margin: 16px 0 8px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-bottom: 12px; }
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq details:first-of-type { border-top: none; padding-top: 0; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .side-links { font-size: 0.9rem; margin-top: 10px; }
+    .side-links a { color: var(--primary); text-decoration: none; display: block; margin-bottom: 8px; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main>
+      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="card">
+        <h1>Profit Margin &amp; Markup Calculator</h1>
+        <p class="sub">Turn cost and selling price into margin, markup, and break-even targets.</p>
+        <div class="group">
+          <label for="cost">Cost / COGS ($)</label>
+          <input type="number" id="cost" value="25" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="price">Selling Price ($)</label>
+          <input type="number" id="price" value="40" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="target">Target Margin for Required Price (%)</label>
+          <input type="number" id="target" value="40" min="0" max="99.9" step="0.1" oninput="calc()">
+        </div>
+        <div class="res-box">
+          <div class="row"><span>Profit:</span><span class="val green" id="profit">$15.00</span></div>
+          <div class="row"><span>Profit Margin:</span><span class="val green" id="margin">37.5%</span></div>
+          <div class="row"><span>Markup:</span><span class="val" id="markup">60.0%</span></div>
+          <div class="row"><span>Break-Even Price:</span><span class="val" id="breakeven">$25.00</span></div>
+          <div class="row"><span>Price for Target Margin:</span><span class="val green" id="needed">$41.67</span></div>
+        </div>
+      </div>
+      <div class="seo">
+        <h2>Margin vs Markup: Price With the Right Percentage</h2>
+        <p>Margin and markup are cousins that people mix up constantly. Margin is profit divided by selling price. Markup is profit divided by cost. A product that costs $25 and sells for $40 has $15 of profit, a 37.5% margin, and a 60% markup. If you treat a “50% margin” goal as a 50% markup on cost, you will underprice and wonder why cash feels tight.</p>
+        <p>Break-even price is the floor: sell at cost and profit is zero before overhead. Real businesses need more—platform fees, ads, returns, and rent sit above COGS—so the break-even line is a warning light, not a target. Enter a desired margin and this calculator also shows the selling price required to hit that percentage after cost. That reverse price is what belongs on a listing once you know your channel fees.</p>
+        <p>Use margin when you talk about profitability of revenue. Use markup when you build a price from a supplier invoice. Then subtract marketplace or card fees with Amazon, Shopify, Etsy, or PayPal tools so the sticker price still delivers the margin you modeled here. A healthy accounting margin that ignores fees is fiction.</p>
+        <p>Revisit numbers when costs rise. A fixed retail price with climbing COGS silently erodes margin; the required-price output shows how far you must move to stay whole.</p>
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>What is the difference between margin and markup?</summary>
+            <p>Margin = profit ÷ selling price. Markup = profit ÷ cost. The same dollar profit produces a lower margin percentage than markup percentage.</p>
+          </details>
+          <details>
+            <summary>What is break-even price here?</summary>
+            <p>It equals your cost: the price where profit is zero before other operating expenses.</p>
+          </details>
+          <details>
+            <summary>How is “price for target margin” calculated?</summary>
+            <p>Required price = cost ÷ (1 − target margin). A 40% margin on a $25 cost needs about $41.67.</p>
+          </details>
+          <details>
+            <summary>Should fees go in cost or price?</summary>
+            <p>Either raise cost to include expected fees per unit, or lower the net price you enter after fees. Do not ignore them.</p>
+          </details>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="card">
+        <h3>Related Calculators</h3>
+        <div class="side-links">
+          <a href="amazon-fba-margin.html">Amazon FBA Margin Calculator</a>
+          <a href="etsy-fees.html">Etsy Seller Fees Calculator</a>
+          <a href="shopify-fee.html">Shopify Fee Calculator</a>
+          <a href="paypal-calc.html">PayPal &amp; Stripe Fee Calculator</a>
+          <a href="index.html?cat=ecommerce">All E-Commerce tools</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    function money(n) {
+      return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function calc() {
+      const cost = Math.max(0, parseFloat(document.getElementById('cost').value) || 0);
+      const price = Math.max(0, parseFloat(document.getElementById('price').value) || 0);
+      let target = Math.max(0, parseFloat(document.getElementById('target').value) || 0);
+      if (target >= 100) target = 99.9;
+      const profit = price - cost;
+      const margin = price > 0 ? (profit / price) * 100 : 0;
+      const markup = cost > 0 ? (profit / cost) * 100 : 0;
+      const needed = target >= 100 ? 0 : cost / (1 - target / 100);
+      document.getElementById('profit').innerText = money(profit);
+      document.getElementById('profit').className = 'val ' + (profit >= 0 ? 'green' : 'red');
+      document.getElementById('margin').innerText = margin.toFixed(1) + '%';
+      document.getElementById('margin').className = 'val ' + (margin >= 0 ? 'green' : 'red');
+      document.getElementById('markup').innerText = markup.toFixed(1) + '%';
+      document.getElementById('breakeven').innerText = money(cost);
+      document.getElementById('needed').innerText = money(needed);
+    }
+    calc();
+  </script>
+</body>
+</html>

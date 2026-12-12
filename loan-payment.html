@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan Payment Calculator (2026)</title>
+  <meta name="description" content="Calculate a fixed monthly loan payment, total interest, and the full amount repaid from the rate and term.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-weight: 600; background: white; }
+    .res-box { background: #f1f5f9; border-radius: 10px; padding: 20px; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #cbd5e1; }
+    .row:last-child { border-bottom: none; }
+    .val { font-size: 1.25rem; font-weight: 700; text-align: right; }
+    .green { color: var(--green); font-size: 1.5rem; }
+    .red { color: #ef4444; }
+    .seo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 30px; }
+    .seo h2 { font-size: 1.3rem; margin: 16px 0 8px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-bottom: 12px; }
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq details:first-of-type { border-top: none; padding-top: 0; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .side-links { font-size: 0.9rem; margin-top: 10px; }
+    .side-links a { color: var(--primary); text-decoration: none; display: block; margin-bottom: 8px; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main>
+      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="card">
+        <h1>Loan Payment Calculator</h1>
+        <p class="sub">Monthly payment, total interest, and the full amount repaid.</p>
+        <div class="group">
+          <label for="amount">Loan Amount ($)</label>
+          <input type="number" id="amount" value="25000" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="rate">Annual Interest Rate (%)</label>
+          <input type="number" id="rate" value="7.5" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="term">Term</label>
+          <input type="number" id="term" value="5" min="0" step="any" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="unit">Term Unit</label>
+          <select id="unit" onchange="calc()">
+            <option value="years" selected>Years</option>
+            <option value="months">Months</option>
+          </select>
+        </div>
+        <div class="res-box">
+          <div class="row"><span>Monthly Payment:</span><span class="val green" id="payment">$500.95</span></div>
+          <div class="row"><span>Number of Payments:</span><span class="val" id="count">60</span></div>
+          <div class="row"><span>Total Amount Paid:</span><span class="val" id="total">$30,057.00</span></div>
+          <div class="row"><span>Total Interest:</span><span class="val red" id="interest">$5,057.00</span></div>
+        </div>
+      </div>
+      <div class="seo">
+        <h2>How a Fixed Loan Payment Is Calculated</h2>
+        <p>A fixed-rate installment loan is built so the balance reaches zero after a set number of payments. Three inputs set the bill: the amount you borrow, the annual interest rate, and the term. Pick years or months. Years are turned into months by multiplying by 12 before the formula runs. The figures update as you type, so you can try a shorter term or a lower rate without reloading the page.</p>
+        <p>In the standard formula, P is the loan amount and n is the number of monthly payments. The monthly rate r is the annual rate divided by 12 and then by 100, so 7.5% a year is 0.00625 a month. The payment is M = P × r × (1 + r)^n ÷ ((1 + r)^n − 1). Each month, interest is the remaining balance times r, and the rest of M reduces principal. Early payments are mostly interest. Later ones are mostly principal. This page rounds M to the nearest cent. Total repaid is that cent payment times n. Total interest — the overpayment above the cash you borrowed — is total repaid minus P.</p>
+        <p>The sample on this page is a $25,000 loan at 7.5% for 5 years, or 60 payments. The payment is $500.95. Sixty of those payments cost $30,057.00, so interest is $5,057.00. A shorter term raises the monthly bill and cuts lifetime interest, because the balance falls faster. A longer term does the opposite. If the rate is zero, the payment is simply P divided by n. A zero amount or a zero term shows a zero payment.</p>
+        <p>The model assumes a fixed rate, monthly due dates, and no origination fees, points, insurance, or balloon. It does not apply extra principal payments for you. To sketch those, lower the balance or shorten the term and calculate again. A lender’s disclosure is the binding figure. Use this result to compare offers, then check the new payment against gross income with the <a href="debt-to-income.html">debt-to-income calculator</a>.</p>
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>Why does a shorter term cost more each month but less overall?</summary>
+            <p>You are spreading the same principal over fewer payments, so each one is larger. The balance drops faster, fewer months collect interest, and the total interest falls.</p>
+          </details>
+          <details>
+            <summary>Does this include fees or taxes?</summary>
+            <p>No. The result is principal and interest only. Origination fees, insurance, and taxes would sit on top of this payment.</p>
+          </details>
+          <details>
+            <summary>What if I pay extra toward principal?</summary>
+            <p>Extra principal shortens the term and cuts interest. This tool does not schedule those extra amounts. Reduce the loan balance or the term to approximate the effect.</p>
+          </details>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="card">
+        <h3>Related Calculators</h3>
+        <div class="side-links">
+          <a href="credit-card-payoff.html">Credit Card Payoff Calculator</a>
+          <a href="debt-to-income.html">Debt-to-Income Ratio Calculator</a>
+          <a href="compound-interest.html">Compound Interest Calculator</a>
+          <a href="mortgage-payment.html">Mortgage Payment Calculator</a>
+          <a href="rent-vs-buy.html">Rent vs Buy Calculator</a>
+          <a href="index.html?cat=debt">All Debt &amp; Money tools</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    function money(n) {
+      return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function round2(n) {
+      return Math.round(n * 100) / 100;
+    }
+    function calc() {
+      const amount = Math.max(0, parseFloat(document.getElementById('amount').value) || 0);
+      const rate = Math.max(0, parseFloat(document.getElementById('rate').value) || 0);
+      const term = Math.max(0, parseFloat(document.getElementById('term').value) || 0);
+      const unit = document.getElementById('unit').value;
+      const months = Math.round((unit === 'years' ? term * 12 : term) * 100) / 100;
+      const r = rate / 100 / 12;
+      let raw = 0;
+      if (amount > 0 && months > 0) {
+        if (r === 0) raw = amount / months;
+        else {
+          const pow = Math.pow(1 + r, months);
+          raw = amount * r * pow / (pow - 1);
+        }
+      }
+      let payment = round2(raw);
+      let total = round2(payment * months);
+      let interest = round2(Math.max(0, total - amount));
+      if (rate === 0) {
+        total = round2(amount);
+        interest = 0;
+      }
+      document.getElementById('payment').textContent = money(payment);
+      document.getElementById('count').textContent = months.toLocaleString(undefined, { maximumFractionDigits: 2 });
+      document.getElementById('total').textContent = money(total);
+      document.getElementById('interest').textContent = money(interest);
+    }
+    calc();
+  </script>
+</body>
+</html>

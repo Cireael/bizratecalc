@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salary to Hourly & Daily Rate Converter (2026)</title>
+  <meta name="description" content="Convert an annual salary into hourly, daily, and monthly rates based on hours worked per week.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-weight: 600; background: white; }
+    .res-box { background: #f1f5f9; border-radius: 10px; padding: 20px; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #cbd5e1; }
+    .row:last-child { border-bottom: none; }
+    .val { font-size: 1.25rem; font-weight: 700; }
+    .green { color: var(--green); font-size: 1.5rem; }
+    .seo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 30px; }
+    .seo h2 { font-size: 1.3rem; margin: 16px 0 8px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-bottom: 12px; }
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq details:first-of-type { border-top: none; padding-top: 0; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .side-links { font-size: 0.9rem; margin-top: 10px; }
+    .side-links a { color: var(--primary); text-decoration: none; display: block; margin-bottom: 8px; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main>
+      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="card">
+        <h1>Salary to Hourly &amp; Daily Rate Converter</h1>
+        <p class="sub">Turn an annual salary into hourly, daily, and monthly figures from your workweek.</p>
+        <div class="group">
+          <label for="salary">Annual Salary ($)</label>
+          <input type="number" id="salary" value="75000" min="0" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="hours">Hours per Week</label>
+          <input type="number" id="hours" value="40" min="1" step="0.5" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="days">Working Days per Week</label>
+          <input type="number" id="days" value="5" min="1" max="7" step="0.5" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="weeks">Paid Weeks per Year</label>
+          <input type="number" id="weeks" value="52" min="1" max="52" oninput="calc()">
+        </div>
+        <div class="res-box">
+          <div class="row"><span>Hours per Year:</span><span class="val" id="yearlyHours">2,080</span></div>
+          <div class="row"><span>Hourly Rate:</span><span class="val green" id="hourly">$36.06</span></div>
+          <div class="row"><span>Daily Rate:</span><span class="val" id="daily">$288.46</span></div>
+          <div class="row"><span>Monthly Rate:</span><span class="val" id="monthly">$6,250.00</span></div>
+        </div>
+      </div>
+      <div class="seo">
+        <h2>Why Converting Salary to Hourly Rate Matters</h2>
+        <p>Annual salaries hide the math of your time. Two offers that both say $75,000 can feel very different once you compare hours, commute expectations, and unpaid evenings. Converting salary into an hourly and daily rate makes those trade-offs visible and helps you compare W-2 jobs, contract roles, and freelance quotes on one scale.</p>
+        <p>The standard U.S. assumption is 2,080 hours a year: 40 hours × 52 weeks. That is a useful default, but it is not universal. Some roles expect 45–50 hours. Others include generous paid time off that effectively shrinks the year if you want a “true” cost of labor. This converter lets you set hours per week, working days, and paid weeks so the hourly figure matches your calendar instead of a textbook average.</p>
+        <p>Daily and monthly views help for different decisions. Daily rates are common in consulting and interim work. Monthly figures help with budgeting rent, savings goals, and side-income targets. Remember that employer benefits—health insurance, retirement matches, paid leave—add value that a raw hourly conversion does not capture. When you compare a salary to freelance rates, add the cost of benefits you would have to buy yourself.</p>
+        <p>Use the hourly number as a negotiation and planning tool, not as a complete compensation scorecard. Pair it with an overtime calculator if your role regularly exceeds the standard week, and with a freelance rate calculator if you are leaving employment to bill clients directly. Clear unit rates make it easier to say yes to work that pays for your time and no to work that does not.</p>
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>How many hours are in a work year?</summary>
+            <p>A common full-time baseline is 2,080 hours (40 × 52). Adjust weeks downward if you want to exclude unpaid time off from the conversion.</p>
+          </details>
+          <details>
+            <summary>Is monthly salary always annual divided by 12?</summary>
+            <p>For planning, yes—this tool uses salary ÷ 12. Some payroll systems use other period rules, but the difference is usually small for estimates.</p>
+          </details>
+          <details>
+            <summary>Should freelancers match a job’s hourly rate?</summary>
+            <p>Usually no. Freelancers must cover taxes, benefits, slow months, and non-billable work, so their rate is typically higher than a comparable salary hour.</p>
+          </details>
+          <details>
+            <summary>What if I work part time?</summary>
+            <p>Lower the hours-per-week input. The converter will raise the implied hourly rate for the same annual salary because fewer hours must produce the same pay.</p>
+          </details>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="card">
+        <h3>Related Calculators</h3>
+        <div class="side-links">
+          <a href="overtime-pay.html">Overtime Pay Calculator</a>
+          <a href="freelance-rate.html">Freelance Hourly Rate Calculator</a>
+          <a href="self-employment-tax.html">Self-Employment Tax Set-Aside</a>
+          <a href="upwork-fee.html">Upwork &amp; Fiverr Fee Calculator</a>
+          <a href="paypal-calc.html">PayPal &amp; Stripe Fee Calculator</a>
+          <a href="index.html?cat=freelance">All Freelance tools</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    function money(n) {
+      return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function calc() {
+      const salary = Math.max(0, parseFloat(document.getElementById('salary').value) || 0);
+      const hours = Math.max(0, parseFloat(document.getElementById('hours').value) || 0);
+      const days = Math.max(0.5, parseFloat(document.getElementById('days').value) || 5);
+      const weeks = Math.max(1, Math.min(52, parseFloat(document.getElementById('weeks').value) || 52));
+      const yearlyHours = hours * weeks;
+      const hourly = yearlyHours > 0 ? salary / yearlyHours : 0;
+      const hoursPerDay = days > 0 ? hours / days : 0;
+      const daily = hourly * hoursPerDay;
+      const monthly = salary / 12;
+      document.getElementById('yearlyHours').innerText = yearlyHours.toLocaleString(undefined, { maximumFractionDigits: 1 });
+      document.getElementById('hourly').innerText = money(hourly);
+      document.getElementById('daily').innerText = money(daily);
+      document.getElementById('monthly').innerText = money(monthly);
+    }
+    calc();
+  </script>
+</body>
+</html>

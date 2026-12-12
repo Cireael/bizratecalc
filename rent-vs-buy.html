@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rent vs Buy Calculator (2026)</title>
+  <meta name="description" content="Compare monthly and five-year cash costs of renting a home versus buying with a mortgage.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .section-label { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--primary); margin: 4px 0 14px; }
+    .group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-weight: 600; background: white; }
+    .res-box { background: #f1f5f9; border-radius: 10px; padding: 20px; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #cbd5e1; }
+    .row:last-child { border-bottom: none; }
+    .val { font-size: 1.25rem; font-weight: 700; text-align: right; }
+    .green { color: var(--green); font-size: 1.5rem; }
+    .seo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 30px; }
+    .seo h2 { font-size: 1.3rem; margin: 16px 0 8px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-bottom: 12px; }
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq details:first-of-type { border-top: none; padding-top: 0; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .side-links { font-size: 0.9rem; margin-top: 10px; }
+    .side-links a { color: var(--primary); text-decoration: none; display: block; margin-bottom: 8px; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main>
+      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="card">
+        <h1>Rent vs Buy Calculator</h1>
+        <p class="sub">Monthly cost and five-year cash outlay for renting versus a mortgage.</p>
+        <p class="section-label">Renting</p>
+        <div class="group">
+          <label for="rent">Monthly Rent ($)</label>
+          <input type="number" id="rent" value="2200" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="growth">Annual Rent Increase (%)</label>
+          <input type="number" id="growth" value="3" min="0" step="0.1" oninput="calc()">
+        </div>
+        <p class="section-label">Buying</p>
+        <div class="group">
+          <label for="price">Home Price ($)</label>
+          <input type="number" id="price" value="400000" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="down">Down Payment ($)</label>
+          <input type="number" id="down" value="80000" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="rate">Annual Interest Rate (%)</label>
+          <input type="number" id="rate" value="6.5" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="years">Loan Term (years)</label>
+          <input type="number" id="years" value="30" min="0" step="0.5" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="tax">Annual Property Tax ($)</label>
+          <input type="number" id="tax" value="4800" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="ins">Annual Homeowners Insurance ($)</label>
+          <input type="number" id="ins" value="1800" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="maint">Monthly Maintenance ($)</label>
+          <input type="number" id="maint" value="200" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="res-box">
+          <div class="row"><span>Monthly Rent:</span><span class="val" id="rentNow">$2,200.00</span></div>
+          <div class="row"><span>Monthly Cost to Own:</span><span class="val" id="ownNow">$2,772.62</span></div>
+          <div class="row"><span>Monthly Gap:</span><span class="val" id="gap">$572.62 more to own</span></div>
+          <div class="row"><span>Rent Paid over 5 Years:</span><span class="val" id="rent5">$140,161.19</span></div>
+          <div class="row"><span>Cash to Buy over 5 Years:</span><span class="val" id="buy5">$246,357.20</span></div>
+          <div class="row"><span>Principal Repaid in 5 Years:</span><span class="val" id="principal">$20,445.04</span></div>
+          <div class="row"><span>Interest Paid in 5 Years:</span><span class="val" id="interest">$100,912.16</span></div>
+          <div class="row"><span>Lower 5-Year Cash Outlay:</span><span class="val green" id="winner">Rent</span></div>
+        </div>
+      </div>
+      <div class="seo">
+        <h2>How Five-Year Rent and Buy Costs Are Compared</h2>
+        <p>Rent versus buy is a cash comparison, not a rule that one choice is always smarter. This page prices a monthly rent path against the monthly cost of owning, then adds both sides for five years. Rent can rise each year. Buying includes the mortgage, tax, insurance, upkeep, and the down payment you pay up front.</p>
+        <p>Monthly rent starts at the figure you enter. If you set an annual increase g, each new year multiplies the rent by (1 + g). Five-year rent is 12 payments in year one, 12 in year two, and so on through year five. None of that rent becomes equity. When the lease ends, the cash is gone. There is no separate renters-insurance line; add that cost to the rent figure if you want it in the total.</p>
+        <p>Ownership uses the same amortizing mortgage as the mortgage calculator. The loan L is the home price minus the down payment. Monthly principal and interest is M = L × r × (1 + r)^n ÷ ((1 + r)^n − 1), where r is the annual rate divided by 12 and then by 100, and n is the full term in months. Monthly ownership cost adds property tax ÷ 12, insurance ÷ 12, and the maintenance amount you enter. Five-year cash to buy is the down payment plus that monthly cost × 60. Tax, insurance, and maintenance stay flat. Only rent grows. The first 60 payments are also split into interest and principal. Principal repaid is equity you built by paying the loan down. It is not profit, because selling costs money and prices can fall.</p>
+        <p>With the sample numbers, rent of $2,200 rising 3% a year costs about $140,161 over five years. A $400,000 home with $80,000 down, a 6.5% 30-year loan, $4,800 tax, $1,800 insurance, and $200 of monthly maintenance costs about $2,773 a month and about $246,357 in cash over five years, while paying down about $20,445 of principal. Buying spends more cash here because of the down payment. How long you stay, what the home is worth later, and what you could earn by investing the down payment if you rent are all outside this cash total. Closing costs and PMI are omitted. Price the loan alone on the <a href="mortgage-payment.html">mortgage payment calculator</a> before you compare.</p>
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>Does the five-year buy total include the down payment?</summary>
+            <p>Yes. Cash to buy is the down payment plus 60 months of principal, interest, tax, insurance, and maintenance. That is why buying can cost more upfront even when the monthly gap looks moderate.</p>
+          </details>
+          <details>
+            <summary>Why is principal shown separately?</summary>
+            <p>Principal repaid is still cash you spent, but it pays down the loan. Rent never does that. The row lets you see equity from payments without treating it as a guaranteed profit on a sale.</p>
+          </details>
+          <details>
+            <summary>What costs are left out?</summary>
+            <p>Closing costs, private mortgage insurance, HOA dues, renters insurance, home appreciation, and later changes in tax or insurance. Add any of those you already know into maintenance, rent, or the down payment if you want a closer personal estimate.</p>
+          </details>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="card">
+        <h3>Related Calculators</h3>
+        <div class="side-links">
+          <a href="mortgage-payment.html">Mortgage Payment Calculator</a>
+          <a href="loan-payment.html">Loan Payment Calculator</a>
+          <a href="debt-to-income.html">Debt-to-Income Ratio Calculator</a>
+          <a href="compound-interest.html">Compound Interest Calculator</a>
+          <a href="credit-card-payoff.html">Credit Card Payoff Calculator</a>
+          <a href="index.html?cat=realestate">All Real Estate tools</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    function money(n) {
+      return '$' + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function round2(n) {
+      return Math.round(n * 100) / 100;
+    }
+    function field(id) {
+      return Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+    }
+    function calc() {
+      const rent = field('rent');
+      const growth = field('growth') / 100;
+      const price = field('price');
+      const down = field('down');
+      const rate = field('rate');
+      const years = field('years');
+      const cashDown = Math.min(down, price);
+      const loan = round2(Math.max(0, price - cashDown));
+      const termMonths = Math.max(0, Math.round(years * 12));
+      const r = rate / 100 / 12;
+      let raw = 0;
+      if (loan > 0 && termMonths > 0) {
+        if (r === 0) raw = loan / termMonths;
+        else {
+          const pow = Math.pow(1 + r, termMonths);
+          raw = loan * r * pow / (pow - 1);
+        }
+      }
+      const pi = round2(raw);
+      const housing = round2(round2(field('tax') / 12) + round2(field('ins') / 12) + field('maint'));
+      const own = round2(pi + housing);
+      let rent5 = 0;
+      let rentYear = rent;
+      for (let y = 0; y < 5; y++) {
+        rent5 += rentYear * 12;
+        rentYear *= (1 + growth);
+      }
+      rent5 = round2(rent5);
+      let bal = loan;
+      let interest = 0;
+      let principal = 0;
+      let buyCash = cashDown;
+      for (let m = 0; m < 60; m++) {
+        let payPI = 0;
+        if (m < termMonths && bal > 0.004 && pi > 0) {
+          const intr = bal * r;
+          let prin = Math.max(0, pi - intr);
+          if (prin >= bal) {
+            prin = bal;
+            payPI = round2(intr + prin);
+          } else {
+            payPI = pi;
+          }
+          interest += intr;
+          principal += prin;
+          bal -= prin;
+        }
+        buyCash += housing + payPI;
+      }
+      const buy5 = round2(buyCash);
+      interest = round2(interest);
+      principal = round2(principal);
+      const gap = round2(own - rent);
+      let gapText = 'About the same';
+      if (gap > 0) gapText = money(gap) + ' more to own';
+      else if (gap < 0) gapText = money(gap) + ' less to own';
+      let winner = 'About the same';
+      if (rent5 + 0.5 < buy5) winner = 'Rent';
+      else if (buy5 + 0.5 < rent5) winner = 'Buy';
+      document.getElementById('rentNow').textContent = money(rent);
+      document.getElementById('ownNow').textContent = money(own);
+      document.getElementById('gap').textContent = gapText;
+      document.getElementById('rent5').textContent = money(rent5);
+      document.getElementById('buy5').textContent = money(buy5);
+      document.getElementById('principal').textContent = money(principal);
+      document.getElementById('interest').textContent = money(interest);
+      document.getElementById('winner').textContent = winner;
+    }
+    calc();
+  </script>
+</body>
+</html>

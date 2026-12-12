@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mortgage Payment Calculator (2026)</title>
+  <meta name="description" content="Estimate principal and interest plus property tax and insurance for a monthly mortgage payment.">
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-end; }
+    .menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-weight: 600; background: white; }
+    .res-box { background: #f1f5f9; border-radius: 10px; padding: 20px; margin-top: 24px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #cbd5e1; }
+    .row:last-child { border-bottom: none; }
+    .val { font-size: 1.25rem; font-weight: 700; text-align: right; }
+    .green { color: var(--green); font-size: 1.5rem; }
+    .red { color: #ef4444; }
+    .seo { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 30px; }
+    .seo h2 { font-size: 1.3rem; margin: 16px 0 8px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-bottom: 12px; }
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq details:first-of-type { border-top: none; padding-top: 0; }
+    .faq summary { font-weight: 700; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .side-links { font-size: 0.9rem; margin-top: 10px; }
+    .side-links a { color: var(--primary); text-decoration: none; display: block; margin-bottom: 8px; }
+    footer { background: var(--card); border-top: 1px solid var(--border); margin-top: 40px; padding: 24px; }
+    .foot { max-width: 1000px; margin: 0 auto; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .foot a[aria-current="page"] { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">BizRateCalc</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html">Calculators</a>
+        <a href="index.html?cat=freelance">Freelance</a>
+        <a href="index.html?cat=ecommerce">E-Commerce</a>
+        <a href="index.html?cat=debt">Debt &amp; Money</a>
+        <a href="index.html?cat=realestate">Real Estate</a>
+        <a href="index.html?cat=auto">Auto</a>
+        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <main>
+      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="card">
+        <h1>Mortgage Payment Calculator</h1>
+        <p class="sub">Principal and interest, plus property tax and homeowners insurance.</p>
+        <div class="group">
+          <label for="price">Home Price ($)</label>
+          <input type="number" id="price" value="400000" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="down">Down Payment ($)</label>
+          <input type="number" id="down" value="80000" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="rate">Annual Interest Rate (%)</label>
+          <input type="number" id="rate" value="6.5" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="years">Loan Term (years)</label>
+          <input type="number" id="years" value="30" min="0" step="0.5" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="tax">Annual Property Tax ($)</label>
+          <input type="number" id="tax" value="4800" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="group">
+          <label for="ins">Annual Homeowners Insurance ($)</label>
+          <input type="number" id="ins" value="1800" min="0" step="0.01" oninput="calc()">
+        </div>
+        <div class="res-box">
+          <div class="row"><span>Loan Amount:</span><span class="val" id="loan">$320,000.00</span></div>
+          <div class="row"><span>Down Payment Share:</span><span class="val" id="downPct">20.0%</span></div>
+          <div class="row"><span>Principal &amp; Interest:</span><span class="val" id="pi">$2,022.62</span></div>
+          <div class="row"><span>Monthly Property Tax:</span><span class="val" id="taxMo">$400.00</span></div>
+          <div class="row"><span>Monthly Insurance:</span><span class="val" id="insMo">$150.00</span></div>
+          <div class="row"><span>Total Monthly Payment:</span><span class="val green" id="piti">$2,572.62</span></div>
+          <div class="row"><span>Total Interest over Term:</span><span class="val red" id="interest">$408,143.20</span></div>
+        </div>
+      </div>
+      <div class="seo">
+        <h2>How a Mortgage Payment Is Built</h2>
+        <p>The housing payment people budget for is wider than principal and interest. This calculator starts with the loan amount, which is the home price minus the down payment. It finds the fixed principal-and-interest payment, then adds monthly property tax and homeowners insurance. The sum is the core payment often called PITI: principal, interest, taxes, and insurance.</p>
+        <p>The loan piece uses the standard amortizing formula. L is the amount borrowed. r is the monthly rate, the annual rate divided by 12 and then by 100. n is the term in months, years times 12. The payment is M = L × r × (1 + r)^n ÷ ((1 + r)^n − 1). Monthly tax is the annual property tax divided by 12. Monthly insurance is the annual premium divided by 12. Total monthly housing cost is M plus those two amounts, each rounded to the nearest cent. Over the full term, total interest is the cent-rounded M times n, minus L. A larger down payment shrinks L, which shrinks M and the interest you pay. A shorter term raises M and cuts lifetime interest.</p>
+        <p>The sample home costs $400,000 with $80,000 down, a 6.5% rate, and a 30-year term. Property tax is $4,800 a year and insurance is $1,800 a year. The loan is $320,000, which is an 80% loan and a 20% down payment. Principal and interest come to $2,022.62 a month. Tax adds $400 and insurance adds $150, so PITI is $2,572.62. If you paid that principal-and-interest amount for all 360 months, interest would total $408,143.20. A zero rate makes M equal to L divided by n. If the down payment covers the price, the loan payment is zero and the monthly cost is tax plus insurance only.</p>
+        <p>The tool does not add private mortgage insurance, HOA dues, or closing costs. Those can be material, especially when the down payment is under 20%. Tax bills and insurance renewals also change, so an escrow payment can move after closing. Use this page to compare rate and term, then put the monthly total into the <a href="debt-to-income.html">debt-to-income calculator</a>. To set the same payment next to rent over five years, open the <a href="rent-vs-buy.html">rent versus buy calculator</a>.</p>
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>What is included in the monthly payment?</summary>
+            <p>Principal, interest, property tax, and homeowners insurance. PMI, HOA dues, utilities, and maintenance are not included.</p>
+          </details>
+          <details>
+            <summary>Why is lifetime interest so large on a 30-year loan?</summary>
+            <p>You pay interest on a large balance for a long time. Early payments are mostly interest. A bigger down payment or a shorter term reduces the total, even though the monthly principal-and-interest bill may rise.</p>
+          </details>
+          <details>
+            <summary>Does the down payment change the tax and insurance?</summary>
+            <p>No. Tax and insurance follow the home, not the loan size. The down payment only reduces the amount financed and the principal-and-interest portion of the bill.</p>
+          </details>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="card">
+        <h3>Related Calculators</h3>
+        <div class="side-links">
+          <a href="rent-vs-buy.html">Rent vs Buy Calculator</a>
+          <a href="loan-payment.html">Loan Payment Calculator</a>
+          <a href="debt-to-income.html">Debt-to-Income Ratio Calculator</a>
+          <a href="compound-interest.html">Compound Interest Calculator</a>
+          <a href="credit-card-payoff.html">Credit Card Payoff Calculator</a>
+          <a href="index.html?cat=realestate">All Real Estate tools</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <div class="foot">
+      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    function money(n) {
+      return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function round2(n) {
+      return Math.round(n * 100) / 100;
+    }
+    function field(id) {
+      return Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+    }
+    function calc() {
+      const price = field('price');
+      const down = field('down');
+      const rate = field('rate');
+      const years = field('years');
+      const loan = Math.max(0, round2(price - down));
+      const months = Math.max(0, Math.round(years * 12));
+      const r = rate / 100 / 12;
+      let raw = 0;
+      if (loan > 0 && months > 0) {
+        if (r === 0) raw = loan / months;
+        else {
+          const pow = Math.pow(1 + r, months);
+          raw = loan * r * pow / (pow - 1);
+        }
+      }
+      const pi = round2(raw);
+      const taxMo = round2(field('tax') / 12);
+      const insMo = round2(field('ins') / 12);
+      const piti = round2(pi + taxMo + insMo);
+      const interest = rate === 0 ? 0 : round2(Math.max(0, pi * months - loan));
+      const downPct = price > 0 ? Math.min(down, price) / price * 100 : 0;
+      document.getElementById('loan').textContent = money(loan);
+      document.getElementById('downPct').textContent = downPct.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+      document.getElementById('pi').textContent = money(pi);
+      document.getElementById('taxMo').textContent = money(taxMo);
+      document.getElementById('insMo').textContent = money(insMo);
+      document.getElementById('piti').textContent = money(piti);
+      document.getElementById('interest').textContent = money(interest);
+    }
+    calc();
+  </script>
+</body>
+</html>
