@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us — BizRateCalc</title>
-  <meta name="description" content="Contact BizRateCalc at support@bizratecalc.com. Send a message about a calculator, a correction, privacy, or advertising.">
+  <title>Contact Us — CalcRateBiz</title>
+  <meta name="description" content="Contact CalcRateBiz at support@calcratebiz.com. Send a message about a calculator, a correction, privacy, or advertising.">
   <style>
     :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --green: #10b981; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
@@ -54,7 +54,7 @@
 <body>
   <header>
     <div class="nav">
-      <a href="index.html" class="logo">BizRateCalc</a>
+      <a href="index.html" class="logo">CalcRateBiz</a>
       <nav class="menu" aria-label="Main">
         <a href="index.html">Calculators</a>
         <a href="index.html?cat=freelance">Freelance</a>
@@ -73,10 +73,10 @@
       <div class="email-card">
         <div>
           <span>Email</span>
-          <a href="mailto:support@bizratecalc.com">support@bizratecalc.com</a>
+          <a href="mailto:support@calcratebiz.com">support@calcratebiz.com</a>
         </div>
       </div>
-      <p>Use the form to prepare a message. It opens a draft in your email app addressed to support@bizratecalc.com, with your note in the body. The site does not keep a copy of the form — if the draft does not open, send the same text to that address yourself. Please do not include card numbers, bank logins, or government ID numbers.</p>
+      <p>Use the form to prepare a message. It opens a draft in your email app addressed to support@calcratebiz.com, with your note in the body. The site does not keep a copy of the form — if the draft does not open, send the same text to that address yourself. Please do not include card numbers, bank logins, or government ID numbers.</p>
       <form id="contact-form" novalidate>
         <div class="row2">
           <div class="group">
@@ -108,18 +108,18 @@
           <p class="field-error" id="message-error" hidden></p>
         </div>
         <button type="submit" class="send" id="send">Send message</button>
-        <p class="hint">We read messages sent to support@bizratecalc.com and reply by email when a reply is needed.</p>
+        <p class="hint">We read messages sent to support@calcratebiz.com and reply by email when a reply is needed.</p>
       </form>
       <div class="success" id="form-success" hidden role="status">
         <strong>Your message is ready to send.</strong>
-        <p>A draft to <a id="ready-mail" href="mailto:support@bizratecalc.com">support@bizratecalc.com</a> should be open in your email app. If it is not, copy the note below and send it to that address.</p>
+        <p>A draft to <a id="ready-mail" href="mailto:support@calcratebiz.com">support@calcratebiz.com</a> should be open in your email app. If it is not, copy the note below and send it to that address.</p>
         <div class="preview" id="preview"></div>
       </div>
     </article>
   </div>
   <footer>
     <div class="foot">
-      <span>© 2026 BizRateCalc — Freelance &amp; Business Tools</span>
+      <span>© 2026 CalcRateBiz — Freelance &amp; Business Tools</span>
       <nav class="foot-nav" aria-label="Footer">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
@@ -182,11 +182,11 @@
       const data = validate();
       if (!data) return;
 
-      const subject = 'BizRateCalc: ' + data.topic + ' — ' + data.name;
+      const subject = 'CalcRateBiz: ' + data.topic + ' — ' + data.name;
       const body = 'Name: ' + data.name + '\nEmail: ' + data.email + '\nTopic: ' + data.topic + '\n\n' + data.message;
-      const href = 'mailto:support@bizratecalc.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      const href = 'mailto:support@calcratebiz.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 
-      preview.textContent = 'To: support@bizratecalc.com\nSubject: ' + subject + '\n\n' + body;
+      preview.textContent = 'To: support@calcratebiz.com\nSubject: ' + subject + '\n\n' + body;
       readyMail.href = href;
       success.hidden = false;
       openMailDraft(href);
