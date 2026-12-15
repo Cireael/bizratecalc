@@ -52,15 +52,15 @@
 <body>
   <header>
     <div class="nav">
-      <a href="index.html" class="logo">CalcRateBiz</a>
+      <a href="/" class="logo">CalcRateBiz</a>
       <nav class="menu" aria-label="Main">
-        <a href="index.html">Calculators</a>
-        <a href="index.html?cat=freelance">Freelance</a>
-        <a href="index.html?cat=ecommerce">E-Commerce</a>
-        <a href="index.html?cat=debt">Debt &amp; Money</a>
-        <a href="index.html?cat=realestate">Real Estate</a>
-        <a href="index.html?cat=auto">Auto</a>
-        <a href="paypal-calc.html">PayPal &amp; Stripe</a>
+        <a href="/">Calculators</a>
+        <a href="/?cat=freelance">Freelance</a>
+        <a href="/?cat=ecommerce">E-Commerce</a>
+        <a href="/?cat=debt">Debt &amp; Money</a>
+        <a href="/?cat=realestate">Real Estate</a>
+        <a href="/?cat=auto">Auto</a>
+        <a href="/paypal-calc">PayPal &amp; Stripe</a>
       </nav>
     </div>
   </header>
@@ -95,7 +95,7 @@
         <p>A credit card does not use one fixed installment the way a personal loan does. Interest is charged on whatever balance remains, and your payment has to beat that interest or the debt never ends. This calculator walks the balance forward one statement at a time until it hits zero, then reports the number of months and the interest paid along the way.</p>
         <p>Start with balance B. The monthly rate r is the APR divided by 12 and then by 100, so 22% APR is about 0.01833 per month. Each month the tool adds interest of B × r, rounded to the nearest cent, then applies your payment. The remainder is next month’s balance. The last payment is usually smaller than your set amount, because you only owe the leftover balance plus that month’s interest. Total interest is the sum of the monthly charges. Total paid is the original balance plus that interest.</p>
         <p>When the payment stays constant and always exceeds interest, a closed form gives the same span before cent rounding: months = −ln(1 − r × B / payment) ÷ ln(1 + r). The statement loop is what this page uses, because it also handles the partial final payment. If the payment is less than or equal to the interest due, the balance stays flat or grows. The page stops and shows that interest charge so you can raise the payment.</p>
-        <p>The sample is a $5,000 balance at 22% APR with a $200 payment. Interest in month one is $91.67, the balance clears in 34 months (2 years and 10 months), and interest comes to $1,749.90. The model assumes a fixed APR, no new purchases, and no annual fees or late fees. A promo rate that expires will take longer than this estimate. Minimum payments often sit close to the interest line, which is why a modest balance can linger for years. Compare a fixed loan payoff on the <a href="loan-payment.html">loan payment calculator</a> if you are considering a consolidation offer.</p>
+        <p>The sample is a $5,000 balance at 22% APR with a $200 payment. Interest in month one is $91.67, the balance clears in 34 months (2 years and 10 months), and interest comes to $1,749.90. The model assumes a fixed APR, no new purchases, and no annual fees or late fees. A promo rate that expires will take longer than this estimate. Minimum payments often sit close to the interest line, which is why a modest balance can linger for years. Compare a fixed loan payoff on the <a href="/loan-payment">loan payment calculator</a> if you are considering a consolidation offer.</p>
         <h2>FAQ</h2>
         <div class="faq">
           <details open>
@@ -118,12 +118,12 @@
       <div class="card">
         <h3>Related Calculators</h3>
         <div class="side-links">
-          <a href="loan-payment.html">Loan Payment Calculator</a>
-          <a href="debt-to-income.html">Debt-to-Income Ratio Calculator</a>
-          <a href="compound-interest.html">Compound Interest Calculator</a>
-          <a href="mortgage-payment.html">Mortgage Payment Calculator</a>
-          <a href="rent-vs-buy.html">Rent vs Buy Calculator</a>
-          <a href="index.html?cat=debt">All Debt &amp; Money tools</a>
+          <a href="/loan-payment">Loan Payment Calculator</a>
+          <a href="/debt-to-income">Debt-to-Income Ratio Calculator</a>
+          <a href="/compound-interest">Compound Interest Calculator</a>
+          <a href="/mortgage-payment">Mortgage Payment Calculator</a>
+          <a href="/rent-vs-buy">Rent vs Buy Calculator</a>
+          <a href="/?cat=debt">All Debt &amp; Money tools</a>
         </div>
       </div>
     </aside>
@@ -132,10 +132,10 @@
     <div class="foot">
       <span>© 2026 CalcRateBiz — Freelance &amp; Business Tools</span>
       <nav class="foot-nav" aria-label="Footer">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="contact.html">Contact</a>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/contact">Contact</a>
       </nav>
     </div>
   </footer>
