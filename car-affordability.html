@@ -17,7 +17,10 @@
     .menu a:hover, .menu a[aria-current="page"] { color: var(--primary); }
     .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 30px; }
     @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
-    .ad { background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569; text-align: center; padding: 20px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 24px; }
+    .ad-slot { margin-bottom: 24px; }
+    .ad-slot[data-ad-slot="top"] { min-height: 90px; }
+    .ad-slot[data-ad-slot="sidebar"] { min-height: 250px; }
+    .ad-slot[hidden] { display: none; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
     h1 { font-size: 1.75rem; margin-bottom: 8px; }
     .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
@@ -67,7 +70,7 @@
   </header>
   <div class="container">
     <main>
-      <div class="ad">AdSense Top Banner (728x90)</div>
+      <div class="ad-slot" data-ad-slot="top"></div>
       <div class="card">
         <h1>Car Affordability Calculator</h1>
         <p class="sub">Maximum purchase price under the 20/4/10 rule, from income and the payment you want.</p>
@@ -137,7 +140,7 @@
       </div>
     </main>
     <aside>
-      <div class="ad" style="height:250px;display:flex;align-items:center;justify-content:center;">AdSense Sidebar (300x250)</div>
+      <div class="ad-slot" data-ad-slot="sidebar"></div>
       <div class="card">
         <h3>Related Calculators</h3>
         <div class="side-links">
@@ -237,5 +240,6 @@
     }
     calc();
   </script>
+  <script src="ads.js" defer></script>
 </body>
 </html>
