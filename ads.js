@@ -45,7 +45,7 @@
   // false = real AdSense units (only after publisherId and slot ids are set).
   // true  = стилизованная заглушка «Advertisement» во всех слотах.
   // false = настоящие блоки AdSense (после заполнения publisherId и id слотов).
-  const showPlaceholders = true;
+  const showPlaceholders = false;
 
   // AdSense publisher id / ID издателя AdSense. Example / Пример: "ca-pub-1234567890123456"
   const publisherId = "";
