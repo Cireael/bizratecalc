@@ -41,19 +41,25 @@
  *      data-full-width-responsive="true"></ins>
  */
 (function () {
-  // Google Tag Manager. Loads on every page that includes this file.
-  // Google Tag Manager. Подключается на каждой странице, где подключён этот файл.
-  const gtmId = "GTM-MSK9R74Q";
+  // Google Analytics 4 (gtag.js). Loads on every page that includes this file.
+  // Google Analytics 4 (gtag.js). Подключается на каждой странице, где подключён этот файл.
+  const gaMeasurementId = "G-66ELH20Z31";
 
-  function loadGoogleTagManager(id) {
-    if (!/^GTM-[A-Z0-9]+$/.test(id)) return;
-    if (document.querySelector("script[data-gtm-loader]")) return;
+  function loadGoogleAnalytics(id) {
+    if (!/^G-[A-Z0-9]+$/.test(id)) return;
+    if (document.querySelector("script[data-ga-loader]")) return;
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    if (typeof window.gtag !== "function") {
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+    }
+    window.gtag("js", new Date());
+    window.gtag("config", id);
     const script = document.createElement("script");
     script.async = true;
-    script.src = "https://www.googletagmanager.com/gtm.js?id=" + id;
-    script.setAttribute("data-gtm-loader", id);
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    script.setAttribute("data-ga-loader", id);
     const first = document.getElementsByTagName("script")[0];
     if (first && first.parentNode) {
       first.parentNode.insertBefore(script, first);
@@ -62,7 +68,7 @@
     }
   }
 
-  loadGoogleTagManager(gtmId);
+  loadGoogleAnalytics(gaMeasurementId);
 
   // true  = styled "Advertisement" placeholder on every slot.
   // false = real AdSense units (only after publisherId and slot ids are set).
