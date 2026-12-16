@@ -41,6 +41,29 @@
  *      data-full-width-responsive="true"></ins>
  */
 (function () {
+  // Google Tag Manager. Loads on every page that includes this file.
+  // Google Tag Manager. Подключается на каждой странице, где подключён этот файл.
+  const gtmId = "GTM-MSK9R74Q";
+
+  function loadGoogleTagManager(id) {
+    if (!/^GTM-[A-Z0-9]+$/.test(id)) return;
+    if (document.querySelector("script[data-gtm-loader]")) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtm.js?id=" + id;
+    script.setAttribute("data-gtm-loader", id);
+    const first = document.getElementsByTagName("script")[0];
+    if (first && first.parentNode) {
+      first.parentNode.insertBefore(script, first);
+    } else {
+      (document.head || document.documentElement).appendChild(script);
+    }
+  }
+
+  loadGoogleTagManager(gtmId);
+
   // true  = styled "Advertisement" placeholder on every slot.
   // false = real AdSense units (only after publisherId and slot ids are set).
   // true  = стилизованная заглушка «Advertisement» во всех слотах.
