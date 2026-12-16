@@ -76,7 +76,7 @@
           <a href="mailto:support@calcratebiz.com">support@calcratebiz.com</a>
         </div>
       </div>
-      <p>Use the form to prepare a message. It opens a draft in your email app addressed to support@calcratebiz.com, with your note in the body. The site does not keep a copy of the form — if the draft does not open, send the same text to that address yourself. Please do not include card numbers, bank logins, or government ID numbers.</p>
+      <p>Use the form to send a message to support@calcratebiz.com. You will see a confirmation on this page when it has been sent. Please do not include card numbers, bank logins, or government ID numbers.</p>
       <form id="contact-form" novalidate>
         <div class="row2">
           <div class="group">
@@ -109,12 +109,9 @@
         </div>
         <button type="submit" class="send" id="send">Send message</button>
         <p class="hint">We read messages sent to support@calcratebiz.com and reply by email when a reply is needed.</p>
+        <p class="field-error" id="form-error" hidden></p>
       </form>
-      <div class="success" id="form-success" hidden role="status">
-        <strong>Your message is ready to send.</strong>
-        <p>A draft to <a id="ready-mail" href="mailto:support@calcratebiz.com">support@calcratebiz.com</a> should be open in your email app. If it is not, copy the note below and send it to that address.</p>
-        <div class="preview" id="preview"></div>
-      </div>
+      <div class="success" id="form-success" hidden role="status">Thank you! Your message has been sent.</div>
     </article>
   </div>
   <footer>
@@ -129,14 +126,12 @@
     </div>
   </footer>
   <script>
-    function openMailDraft(href) {
-      window.location.href = href;
-    }
     const form = document.getElementById('contact-form');
     const success = document.getElementById('form-success');
-    const preview = document.getElementById('preview');
-    const readyMail = document.getElementById('ready-mail');
+    const formError = document.getElementById('form-error');
+    const sendButton = document.getElementById('send');
     const fields = ['name', 'email', 'topic', 'message'];
+    const accessKey = '53a84835-d3c8-42c3-a241-ef213d1cf121';
 
     function showError(id, text) {
       const input = document.getElementById(id);
@@ -177,20 +172,50 @@
       el.addEventListener('change', recheck);
     });
 
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const data = validate();
-      if (!data) return;
+      if (!data) {
+        success.hidden = true;
+        return;
+      }
 
-      const subject = 'CalcRateBiz: ' + data.topic + ' — ' + data.name;
-      const body = 'Name: ' + data.name + '\nEmail: ' + data.email + '\nTopic: ' + data.topic + '\n\n' + data.message;
-      const href = 'mailto:support@calcratebiz.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      success.hidden = true;
+      formError.hidden = true;
+      formError.textContent = '';
+      sendButton.disabled = true;
 
-      preview.textContent = 'To: support@calcratebiz.com\nSubject: ' + subject + '\n\n' + body;
-      readyMail.href = href;
-      success.hidden = false;
-      openMailDraft(href);
-      success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: accessKey,
+            name: data.name,
+            email: data.email,
+            subject: 'CalcRateBiz: ' + data.topic,
+            topic: data.topic,
+            message: data.message
+          })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || 'Request failed');
+        }
+
+        form.reset();
+        fields.forEach(id => showError(id, ''));
+        success.hidden = false;
+        success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } catch (err) {
+        formError.hidden = false;
+        formError.textContent = 'Could not send your message. Please try again or email support@calcratebiz.com.';
+      } finally {
+        sendButton.disabled = false;
+      }
     });
   </script>
   <script src="ads.js" defer></script>
